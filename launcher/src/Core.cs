@@ -17,6 +17,9 @@ using System.Threading.Tasks;
 using System.Web.Script.Serialization;
 using System.Xml.Linq;
 
+// Sem esta linha o Windows aplica as regras do .NET 4.0, sem TLS 1.2, e o GitHub recusa a conexao.
+[assembly: System.Runtime.Versioning.TargetFramework(".NETFramework,Version=v4.8")]
+
 namespace So5
 {
     /// Erro esperado, com mensagem pronta para mostrar ao jogador.

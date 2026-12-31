@@ -217,7 +217,7 @@ static class Tests
             using (var s = new StreamReader(z.GetEntry("shadps4.log").Open())) { var t = s.ReadToEnd(); Is(!t.Contains(home) && !t.Contains("alguem@") && !t.Contains("203.0.113.7") && !t.Contains("abc123") && (u.Length < 3 || !t.Contains(u)) && !t.Contains(Environment.MachineName), "dados pessoais removidos: " + t); }
         }
         Fails(() => Logs.IssueUrl("", r), "não foi configurada", "sem repositório"); Fails(() => Logs.IssueUrl("a/b?x=1", r), "não foi configurada", "repositório inválido");
-        var url = Logs.IssueUrl("dono/projeto", r); Is(url.StartsWith("https://github.com/dono/projeto/issues/new?title=Erro") && Uri.IsWellFormedUriString(url, UriKind.Absolute) && url.Length < 8000, "endereço da issue");
+        var url = Logs.IssueUrl("dono/projeto", r); Is(url.StartsWith("https://github.com/dono/projeto/issues/new?title=Erro") && url.All(c => c > 32 && c < 127) && Uri.UnescapeDataString(url.Split('?')[1]) == "title=" + r.Title + "&body=" + r.Body && url.Length < 8000, "endereço da issue");
         Is(new Logs(New()).Build(null, "", sys).Error == null, "relatório sem log");
         // Sequencia real do motor: shadps4.log na partida, shad_log.txt com o jogo.
         W(Path.Combine(p.Logs, "shad_log.txt"), "[Input] <Info> a\n[Loader] <Critical> () emulator.cpp:763 lambda: kern_execve failed for /app0/eboot.bin: 8\n");
@@ -231,6 +231,7 @@ static class Tests
 
     static void UpdateTest()
     {
+        var tls = System.Net.ServicePointManager.SecurityProtocol; Is((int)tls == 0 || (tls & System.Net.SecurityProtocolType.Tls12) != 0, "aceita TLS 1.2, exigido pelo GitHub: " + tls);
         var pk = Path.Combine(tmp, "pk"); W(Path.Combine(pk, "shadps4.exe"), "novo motor"); W(Path.Combine(pk, "user", "config.json"), "invasor");
         var zip = Path.Combine(tmp, "motor.zip"); ZipFile.CreateFromDirectory(pk, zip); var bytes = File.ReadAllBytes(zip); var sha = Files.Sha256(zip);
         string digest = "sha256:" + sha, dl = null; int port = 18000 + Process.GetCurrentProcess().Id % 2000; var root = "http://localhost:" + port;
