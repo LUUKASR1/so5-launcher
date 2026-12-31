@@ -1,0 +1,195 @@
+Star Ocean 5 (CUSA03219): corrige o travamento "Unknown data_format=40 and num_format=7"
+
+Base: shadPS4 v0.22.5 (GPL-2.0-or-later).
+Autoria original: Itsyuka, comentario de 2026-10-06 em
+https://github.com/shadps4-compatibility/shadps4-game-compatibility/issues/510
+Adaptado para a 0.22.5. Os trechos de ApplyMask, swizzle de escrita e clear de canal
+unico foram retirados porque a 0.22.5 ja trata esses casos em swizzle.h.
+Estado: aplica sem conflito; ainda NAO compilado nem testado com o jogo.
+
+diff --git a/src/video_core/renderer_vulkan/liverpool_to_vk.cpp b/src/video_core/renderer_vulkan/liverpool_to_vk.cpp
+index 673c642..214aeca 100644
+--- a/src/video_core/renderer_vulkan/liverpool_to_vk.cpp
++++ b/src/video_core/renderer_vulkan/liverpool_to_vk.cpp
+@@ -767,6 +767,8 @@ static constexpr std::array formats{
+                             vk::Format::eBc6HUfloatBlock),
+     CreateSurfaceFormatInfo(AmdGpu::DataFormat::FormatBc6, AmdGpu::NumberFormat::Snorm,
+                             vk::Format::eBc6HSfloatBlock),
++    CreateSurfaceFormatInfo(AmdGpu::DataFormat::FormatBc6, AmdGpu::NumberFormat::Float,
++                            vk::Format::eBc6HUfloatBlock),
+     // BC7
+     CreateSurfaceFormatInfo(AmdGpu::DataFormat::FormatBc7, AmdGpu::NumberFormat::Unorm,
+                             vk::Format::eBc7UnormBlock),
+diff --git a/src/video_core/texture_cache/texture_cache.cpp b/src/video_core/texture_cache/texture_cache.cpp
+index 03484d6..82ba175 100644
+--- a/src/video_core/texture_cache/texture_cache.cpp
++++ b/src/video_core/texture_cache/texture_cache.cpp
+@@ -343,10 +343,8 @@ ImageId TextureCache::ResolveDepthOverlap(const ImageInfo& requested_info, Bindi
+     return cache_image_id;
+ }
+ 
+-std::tuple<ImageId, int, int> TextureCache::ResolveOverlap(const ImageInfo& image_info,
+-                                                           BindingType binding,
+-                                                           ImageId cache_image_id,
+-                                                           ImageId merged_image_id) {
++ImageId TextureCache::ResolveOverlap(const ImageInfo& image_info, BindingType binding,
++                                     ImageId cache_image_id, ImageId merged_image_id) {
+     static constexpr u64 NUM_FRAMES_BEFORE_REMOVAL = 32;
+ 
+     auto& cache_image = slot_images[cache_image_id];
+@@ -363,22 +361,31 @@ std::tuple<ImageId, int, int> TextureCache::ResolveOverlap(const ImageInfo& imag
+             if (safe_to_delete) {
+                 FreeImage(cache_image_id);
+             }
+-            return {merged_image_id, -1, -1};
++            return merged_image_id;
+         }
+ 
+         if (const auto depth_image_id = ResolveDepthOverlap(image_info, binding, cache_image_id)) {
+-            return {depth_image_id, -1, -1};
++            return depth_image_id;
+         }
+ 
+         // Compressed view of uncompressed image with same block size.
+         if (image_info.props.is_block && !cache_image.info.props.is_block) {
+-            return {ExpandImage(image_info, cache_image_id), -1, -1};
++            return ExpandImage(image_info, cache_image_id);
+         }
+ 
+         if (image_info.guest_size == cache_image.info.guest_size &&
+             (image_info.type == AmdGpu::ImageType::Color3D ||
+              cache_image.info.type == AmdGpu::ImageType::Color3D)) {
+-            return {ExpandImage(image_info, cache_image_id), -1, -1};
++            return ExpandImage(image_info, cache_image_id);
++        }
++
++        if (binding == BindingType::Texture && image_info.size != cache_image.info.size &&
++            False(cache_image.flags & ImageFlagBits::GpuModified) &&
++            !cache_image.binding.is_bound && !cache_image.binding.is_target) {
++            if (safe_to_delete) {
++                FreeImage(cache_image_id);
++            }
++            return merged_image_id;
+         }
+ 
+         const bool guest_size_only =
+@@ -395,13 +402,13 @@ std::tuple<ImageId, int, int> TextureCache::ResolveOverlap(const ImageInfo& imag
+             const auto& result_image = slot_images[result_id];
+             const bool is_compatible =
+                 IsVulkanFormatCompatible(result_image.info.pixel_format, image_info.pixel_format);
+-            return {is_compatible ? result_id : ImageId{}, -1, -1};
++            return is_compatible ? result_id : ImageId{};
+         }
+ 
+         // Size and resources are greater, expand the image.
+         if (image_info.type == cache_image.info.type &&
+             !cache_image.info.resources.Contains(image_info.resources)) {
+-            return {ExpandImage(image_info, cache_image_id), -1, -1};
++            return ExpandImage(image_info, cache_image_id);
+         }
+ 
+         // Size is greater but resources are not, because the tiling mode is different.
+@@ -410,7 +417,7 @@ std::tuple<ImageId, int, int> TextureCache::ResolveOverlap(const ImageInfo& imag
+             if (safe_to_delete) {
+                 FreeImage(cache_image_id);
+             }
+-            return {merged_image_id, -1, -1};
++            return merged_image_id;
+         }
+ 
+         // Enhanced debug logging for unreachable case
+@@ -535,7 +542,7 @@ std::tuple<ImageId, int, int> TextureCache::ResolveOverlap(const ImageInfo& imag
+     if (image_info.guest_address > cache_image.info.guest_address) {
+         if (auto mip = image_info.MipOf(cache_image.info); mip >= 0) {
+             if (auto slice = image_info.SliceOf(cache_image.info, mip); slice >= 0) {
+-                return {cache_image_id, mip, slice};
++                return cache_image_id;
+             }
+         }
+ 
+@@ -544,7 +551,7 @@ std::tuple<ImageId, int, int> TextureCache::ResolveOverlap(const ImageInfo& imag
+             FreeImage(cache_image_id);
+         }
+ 
+-        return {{}, -1, -1};
++        return {};
+     } else {
+         // Left overlap, the image from cache is a possible subresource of the image requested
+         if (auto mip = cache_image.info.MipOf(image_info); mip >= 0) {
+@@ -557,7 +564,7 @@ std::tuple<ImageId, int, int> TextureCache::ResolveOverlap(const ImageInfo& imag
+                     }
+ 
+                     FreeImage(cache_image_id);
+-                    return {merged_image_id, -1, -1};
++                    return merged_image_id;
+                 }
+ 
+                 // If we don't have an allocated image, we create one here
+@@ -577,7 +584,7 @@ std::tuple<ImageId, int, int> TextureCache::ResolveOverlap(const ImageInfo& imag
+         }
+     }
+ 
+-    return {merged_image_id, -1, -1};
++    return merged_image_id;
+ }
+ 
+ ImageId TextureCache::ExpandImage(const ImageInfo& info, ImageId image_id) {
+@@ -646,20 +653,13 @@ ImageId TextureCache::FindImage(ImageDesc& desc, bool exact_fmt) {
+     }
+ 
+     // Try to resolve overlaps (if any)
+-    int view_mip{-1};
+-    int view_slice{-1};
+     if (!image_id) {
+         for (const auto& cache_id : image_ids) {
+-            view_mip = -1;
+-            view_slice = -1;
+-
+             const auto& merged_info = image_id ? slot_images[image_id].info : info;
+-            auto [overlap_image_id, overlap_view_mip, overlap_view_slice] =
++            const auto overlap_image_id =
+                 ResolveOverlap(merged_info, desc.type, cache_id, image_id);
+             if (overlap_image_id) {
+                 image_id = overlap_image_id;
+-                view_mip = overlap_view_mip;
+-                view_slice = overlap_view_slice;
+             }
+         }
+     }
+@@ -687,11 +687,14 @@ ImageId TextureCache::FindImage(ImageDesc& desc, bool exact_fmt) {
+     TouchImage(image);
+ 
+     // If the image requested is a subresource of the image from cache record its location.
+-    if (view_mip > 0) {
+-        desc.view_info.range.base.level = view_mip;
+-    }
+-    if (view_slice > 0) {
+-        desc.view_info.range.base.layer = view_slice;
++    if (const auto view_mip = info.MipOf(image.info); view_mip >= 0) {
++        const auto view_slice = info.SliceOf(image.info, view_mip);
++        if (view_slice >= 0 && view_mip > 0) {
++            desc.view_info.range.base.level = view_mip;
++        }
++        if (view_slice > 0) {
++            desc.view_info.range.base.layer = view_slice;
++        }
+     }
+ 
+     return image_id;
+diff --git a/src/video_core/texture_cache/texture_cache.h b/src/video_core/texture_cache/texture_cache.h
+index 636a629..e7a6305 100644
+--- a/src/video_core/texture_cache/texture_cache.h
++++ b/src/video_core/texture_cache/texture_cache.h
+@@ -163,10 +163,8 @@ public:
+     }
+ 
+     /// Resolves overlap between existing cache image and pending merged image
+-    [[nodiscard]] std::tuple<ImageId, int, int> ResolveOverlap(const ImageInfo& info,
+-                                                               BindingType binding,
+-                                                               ImageId cache_img_id,
+-                                                               ImageId merged_image_id);
++    [[nodiscard]] ImageId ResolveOverlap(const ImageInfo& info, BindingType binding,
++                                         ImageId cache_img_id, ImageId merged_image_id);
+ 
+     /// Resolves depth overlap and either re-creates the image or returns existing one
+     [[nodiscard]] ImageId ResolveDepthOverlap(const ImageInfo& requested_info, BindingType binding,

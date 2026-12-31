@@ -1,0 +1,58 @@
+name: Relatar um problema
+description: Travamento, erro gráfico, som, desempenho ou defeito no launcher
+title: "Problema: "
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: |
+        O jeito mais fácil é usar **Manutenção > Relatar no GitHub** no launcher, que preenche quase tudo.
+        Esta página é pública: confira o ZIP antes de anexar.
+  - type: dropdown
+    id: onde
+    attributes:
+      label: Onde aconteceu?
+      options:
+        - No launcher
+        - Ao abrir o jogo
+        - Durante o jogo
+        - Saves, troféus ou DLC
+    validations:
+      required: true
+  - type: textarea
+    id: descricao
+    attributes:
+      label: O que aconteceu?
+      description: O que você fez, o que esperava e o que apareceu. Diga se acontece sempre.
+    validations:
+      required: true
+  - type: input
+    id: versao
+    attributes:
+      label: Versão do motor
+      description: Aparece na aba Jogar.
+      placeholder: 0.22.5-so5.1
+    validations:
+      required: true
+  - type: textarea
+    id: pc
+    attributes:
+      label: Seu computador
+      description: Aparece no fim da aba Manutenção.
+      placeholder: Windows, processador, placa de vídeo com driver e memória
+    validations:
+      required: true
+  - type: textarea
+    id: relatorio
+    attributes:
+      label: Relatório
+      description: Arraste aqui o ZIP criado em Manutenção > Criar relatório.
+  - type: checkboxes
+    id: confirma
+    attributes:
+      label: Confirmações
+      options:
+        - label: Minha cópia do jogo foi extraída do meu próprio PS4.
+          required: true
+        - label: Não estou enviando arquivos do jogo nem chaves, e conferi o ZIP.
+          required: true

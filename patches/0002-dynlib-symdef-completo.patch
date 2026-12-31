@@ -1,0 +1,35 @@
+Permite compilar com clang 19 + MSVC 14.44: SymDef precisa ser um tipo completo
+onde std::span<SymDef> e argumento padrao. Sem mudanca de comportamento.
+
+diff --git a/src/core/kernel/dynlib.cpp b/src/core/kernel/dynlib.cpp
+index 5a3b0a4..aef8859 100644
+--- a/src/core/kernel/dynlib.cpp
++++ b/src/core/kernel/dynlib.cpp
+@@ -39,11 +39,6 @@ static std::once_flag lazy_plt_handler_once;
+ static std::mutex sx_subr_dynlib;
+ static List<RelData> g_rel_data;
+ 
+-struct SymDef {
+-    LibraryInfo* object{};
+-    const elf_symbol* symbol{};
+-};
+-
+ LibraryInfo::~LibraryInfo() {
+     ReleasePerFileInfoObj(*this);
+     while (auto* entry = dldags.unlink_after(nullptr)) {
+diff --git a/src/core/kernel/dynlib.h b/src/core/kernel/dynlib.h
+index ecb8664..4f4ba9b 100644
+--- a/src/core/kernel/dynlib.h
++++ b/src/core/kernel/dynlib.h
+@@ -326,7 +326,10 @@ KernelError AcquirePerFileInfoObj(LibraryInfo& obj);
+ void ReleasePerFileInfoObj(LibraryInfo& obj);
+ KernelError DigestDynamic(LibraryInfo& obj);
+ 
+-struct SymDef;
++struct SymDef {
++    LibraryInfo* object{};
++    const elf_symbol* symbol{};
++};
+ struct SymLook;
+ struct DoneList;
+ 

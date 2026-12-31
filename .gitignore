@@ -1,0 +1,21 @@
+# Motor, compilacao e pacotes: gerados pelos scripts
+/engine/
+/build/
+/dist/
+/publicar/
+*.log
+
+# Nunca publicar: jogo, chaves, contas e dados do jogador
+*.pkg
+*.cpk
+*.sprx
+*.gp4
+eboot.bin
+param.sfo
+keys.json
+users.json
+launcher.json
+CUSA*/
+savedata/
+backups/
+relatorios/

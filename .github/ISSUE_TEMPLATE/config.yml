@@ -1,0 +1,2 @@
+# Precisa ficar "true": o botao "Relatar no GitHub" do launcher abre uma issue em branco ja preenchida.
+blank_issues_enabled: true
