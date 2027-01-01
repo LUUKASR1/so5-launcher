@@ -1,0 +1,250 @@
+<Window xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+        xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+        xmlns:shell="clr-namespace:System.Windows.Shell;assembly=PresentationFramework"
+        Title="Star Ocean 5" Width="1280" Height="720" MinWidth="960" MinHeight="600"
+        KeyboardNavigation.DirectionalNavigation="Contained" WindowStartupLocation="CenterScreen" WindowStyle="None" ResizeMode="CanResize"
+        Background="#040A22" Foreground="#F2F7FF" FontFamily="Segoe UI Variable Text, Segoe UI" FontSize="15"
+        UseLayoutRounding="True" Typography.NumeralStyle="Lining" TextOptions.TextFormattingMode="Ideal">
+  <shell:WindowChrome.WindowChrome>
+    <shell:WindowChrome CaptionHeight="40" ResizeBorderThickness="6" GlassFrameThickness="0,0,0,1" CornerRadius="0" UseAeroCaptionButtons="False"/>
+  </shell:WindowChrome.WindowChrome>
+  <Window.Resources>
+    <SolidColorBrush x:Key="Tinta" Color="#F2F7FF"/>
+    <SolidColorBrush x:Key="Suave" Color="#B3C8EC"/>
+    <SolidColorBrush x:Key="Campo" Color="#14347A"/>
+    <SolidColorBrush x:Key="Linha" Color="#2C5FB4"/>
+    <SolidColorBrush x:Key="Ciano" Color="#6FD3FF"/>
+    <SolidColorBrush x:Key="Escolha" Color="#E4F57E"/>
+    <LinearGradientBrush x:Key="Faixa" StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#FF0B6FE0" Offset="0"/><GradientStop Color="#E60A55B8" Offset="0.55"/><GradientStop Color="#000A3C8C" Offset="1"/></LinearGradientBrush>
+    <LinearGradientBrush x:Key="FaixaFraca" StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#660B6FE0" Offset="0"/><GradientStop Color="#000A3C8C" Offset="1"/></LinearGradientBrush>
+    <LinearGradientBrush x:Key="Fio" StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#CC6FD3FF" Offset="0"/><GradientStop Color="#992C5FB4" Offset="0.6"/><GradientStop Color="#002C5FB4" Offset="1"/></LinearGradientBrush>
+    <LinearGradientBrush x:Key="BotaoEscolhido" StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#2C93FF" Offset="0"/><GradientStop Color="#0B5FCC" Offset="1"/></LinearGradientBrush>
+    <FontFamily x:Key="Nobre">Sitka Display, Constantia, Georgia</FontFamily>
+    <FontFamily x:Key="Icones">Segoe Fluent Icons, Segoe MDL2 Assets</FontFamily>
+
+    <Style x:Key="SemFoco"><Setter Property="Control.Template"><Setter.Value><ControlTemplate><Border Margin="-3" CornerRadius="5" BorderBrush="#6FD3FF" BorderThickness="2"/></ControlTemplate></Setter.Value></Setter></Style>
+
+    <Style TargetType="Button">
+      <Setter Property="FocusVisualStyle" Value="{StaticResource SemFoco}"/>
+      <Setter Property="Foreground" Value="{StaticResource Tinta}"/>
+      <Setter Property="Background" Value="{StaticResource Campo}"/>
+      <Setter Property="BorderBrush" Value="{StaticResource Linha}"/>
+      <Setter Property="Padding" Value="16,8"/>
+      <Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Border x:Name="b" Background="{TemplateBinding Background}" BorderBrush="{TemplateBinding BorderBrush}" BorderThickness="1" CornerRadius="3" Padding="{TemplateBinding Padding}">
+            <ContentPresenter HorizontalAlignment="{TemplateBinding HorizontalContentAlignment}" VerticalAlignment="Center"/>
+          </Border>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="{StaticResource Ciano}"/></Trigger>
+            <Trigger Property="IsPressed" Value="True"><Setter TargetName="b" Property="Opacity" Value="0.75"/></Trigger>
+            <Trigger Property="IsEnabled" Value="False"><Setter TargetName="b" Property="Opacity" Value="0.4"/></Trigger>
+            <MultiDataTrigger><MultiDataTrigger.Conditions><Condition Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType=Window}}" Value="pad"/><Condition Binding="{Binding IsKeyboardFocused, RelativeSource={RelativeSource Self}}" Value="True"/></MultiDataTrigger.Conditions><Setter TargetName="b" Property="Background" Value="{StaticResource BotaoEscolhido}"/><Setter TargetName="b" Property="BorderBrush" Value="#D6F1FF"/><Setter Property="Foreground" Value="{StaticResource Escolha}"/></MultiDataTrigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value></Setter>
+    </Style>
+    <Style x:Key="Principal" TargetType="Button" BasedOn="{StaticResource {x:Type Button}}">
+      <Setter Property="Background"><Setter.Value><LinearGradientBrush StartPoint="0,0" EndPoint="0,1"><GradientStop Color="#2C93FF" Offset="0"/><GradientStop Color="#0B5FCC" Offset="1"/></LinearGradientBrush></Setter.Value></Setter>
+      <Setter Property="BorderBrush" Value="#8FD8FF"/><Setter Property="FontWeight" Value="SemiBold"/>
+      <Style.Triggers><DataTrigger Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType=Window}}" Value="pad"><Setter Property="Background" Value="{StaticResource Campo}"/></DataTrigger></Style.Triggers>
+    </Style>
+    <Style x:Key="Barra" TargetType="Button">
+      <Setter Property="FocusVisualStyle" Value="{x:Null}"/><Setter Property="Focusable" Value="False"/><Setter Property="Foreground" Value="{StaticResource Tinta}"/><Setter Property="shell:WindowChrome.IsHitTestVisibleInChrome" Value="True"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="Button"><Border x:Name="b" Width="46" Height="34" Background="Transparent"><TextBlock Text="{TemplateBinding Content}" FontFamily="{StaticResource Icones}" FontSize="10" HorizontalAlignment="Center" VerticalAlignment="Center"/></Border>
+        <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="b" Property="Background" Value="#552C93FF"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+
+    <!-- Linha do menu, como no menu principal do jogo -->
+    <Style x:Key="Item" TargetType="RadioButton">
+      <Setter Property="FocusVisualStyle" Value="{StaticResource SemFoco}"/><Setter Property="Foreground" Value="{StaticResource Tinta}"/><Setter Property="FontSize" Value="16"/><Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="RadioButton">
+          <Grid Height="48" Background="Transparent">
+            <Border x:Name="f" Margin="0,2"/>
+            <Rectangle Height="1" VerticalAlignment="Bottom" Fill="{StaticResource Fio}" Opacity="0.5"/>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="44,0,0,0">
+              <TextBlock Text="{TemplateBinding Tag}" FontFamily="{StaticResource Icones}" FontSize="17" Width="36" Foreground="{StaticResource Ciano}" VerticalAlignment="Center"/>
+              <ContentPresenter VerticalAlignment="Center"/>
+            </StackPanel>
+          </Grid>
+          <ControlTemplate.Triggers>
+            <Trigger Property="IsMouseOver" Value="True"><Setter TargetName="f" Property="Background" Value="{StaticResource FaixaFraca}"/></Trigger>
+            <Trigger Property="IsChecked" Value="True"><Setter TargetName="f" Property="Background" Value="{StaticResource Faixa}"/><Setter Property="Foreground" Value="{StaticResource Escolha}"/></Trigger>
+            <MultiDataTrigger><MultiDataTrigger.Conditions><Condition Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType=Window}}" Value="pad"/><Condition Binding="{Binding IsKeyboardFocused, RelativeSource={RelativeSource Self}}" Value="False"/><Condition Binding="{Binding IsChecked, RelativeSource={RelativeSource Self}}" Value="True"/></MultiDataTrigger.Conditions><Setter TargetName="f" Property="Background" Value="{StaticResource FaixaFraca}"/></MultiDataTrigger>
+          </ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value></Setter>
+    </Style>
+    <Style x:Key="ItemAcao" TargetType="Button">
+      <Setter Property="FocusVisualStyle" Value="{StaticResource SemFoco}"/><Setter Property="Foreground" Value="{StaticResource Tinta}"/><Setter Property="FontSize" Value="16"/><Setter Property="Cursor" Value="Hand"/>
+      <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="Button">
+          <Grid Height="48" Background="Transparent">
+            <Border x:Name="f" Margin="0,2"/>
+            <StackPanel Orientation="Horizontal" VerticalAlignment="Center" Margin="44,0,0,0">
+              <TextBlock Text="{TemplateBinding Tag}" FontFamily="{StaticResource Icones}" FontSize="17" Width="36" Foreground="{StaticResource Ciano}" VerticalAlignment="Center"/>
+              <ContentPresenter VerticalAlignment="Center"/>
+            </StackPanel>
+          </Grid>
+          <ControlTemplate.Triggers><Trigger Property="IsMouseOver" Value="True"><Setter TargetName="f" Property="Background" Value="{StaticResource FaixaFraca}"/></Trigger><MultiDataTrigger><MultiDataTrigger.Conditions><Condition Binding="{Binding Tag, RelativeSource={RelativeSource AncestorType=Window}}" Value="pad"/><Condition Binding="{Binding IsKeyboardFocused, RelativeSource={RelativeSource Self}}" Value="True"/></MultiDataTrigger.Conditions><Setter TargetName="f" Property="Background" Value="{StaticResource Faixa}"/><Setter Property="Foreground" Value="{StaticResource Escolha}"/></MultiDataTrigger></ControlTemplate.Triggers>
+        </ControlTemplate>
+      </Setter.Value></Setter>
+    </Style>
+
+    <Style TargetType="ScrollBar">
+      <Setter Property="Width" Value="10"/>
+      <Setter Property="Template"><Setter.Value>
+        <ControlTemplate TargetType="ScrollBar">
+          <Track x:Name="PART_Track" IsDirectionReversed="True"><Track.Thumb><Thumb><Thumb.Template><ControlTemplate TargetType="Thumb"><Border Background="#4C7FD0" CornerRadius="3" Margin="2,0"/></ControlTemplate></Thumb.Template></Thumb></Track.Thumb></Track>
+        </ControlTemplate>
+      </Setter.Value></Setter>
+    </Style>
+    <Style TargetType="ScrollViewer"><Setter Property="Focusable" Value="False"/><Setter Property="VerticalScrollBarVisibility" Value="Auto"/></Style>
+
+    <Style TargetType="TextBox">
+      <Setter Property="Background" Value="{StaticResource Campo}"/><Setter Property="Foreground" Value="{StaticResource Tinta}"/><Setter Property="CaretBrush" Value="{StaticResource Tinta}"/><Setter Property="Height" Value="38"/>
+      <Setter Property="Template"><Setter.Value><ControlTemplate TargetType="TextBox"><Border x:Name="b" Background="{TemplateBinding Background}" CornerRadius="3" BorderThickness="1" BorderBrush="{StaticResource Linha}"><ScrollViewer x:Name="PART_ContentHost" Margin="10,0" VerticalAlignment="Center"/></Border><ControlTemplate.Triggers><Trigger Property="IsKeyboardFocused" Value="True"><Setter TargetName="b" Property="BorderBrush" Value="{StaticResource Ciano}"/></Trigger></ControlTemplate.Triggers></ControlTemplate></Setter.Value></Setter>
+    </Style>
+
+    <Style x:Key="Secao" TargetType="TextBlock"><Setter Property="FontFamily" Value="{StaticResource Nobre}"/><Setter Property="FontSize" Value="21"/><Setter Property="Margin" Value="0,24,0,6"/></Style>
+    <Style x:Key="Nota" TargetType="TextBlock"><Setter Property="Foreground" Value="{StaticResource Suave}"/><Setter Property="TextWrapping" Value="Wrap"/><Setter Property="FontSize" Value="14"/><Setter Property="LineHeight" Value="21"/></Style>
+  </Window.Resources>
+
+  <Grid x:Name="Raiz" Background="#040A22">
+    <Grid.LayoutTransform><ScaleTransform x:Name="Escala"/></Grid.LayoutTransform>
+
+    <!-- A arte vem da pasta do jogo (ou de fundo.png / fundo.jpg ao lado do launcher) -->
+    <Canvas x:Name="Estrelas" ClipToBounds="True"/>
+    <Image x:Name="Fundo" Stretch="UniformToFill" HorizontalAlignment="Center" VerticalAlignment="Center" RenderOptions.BitmapScalingMode="HighQuality"/>
+    <Rectangle x:Name="Sombra"><Rectangle.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#F2040A22" Offset="0"/><GradientStop Color="#D9050F33" Offset="0.17"/><GradientStop Color="#00081A4C" Offset="0.36"/></LinearGradientBrush></Rectangle.Fill></Rectangle>
+
+    <Grid x:Name="Conteudo">
+      <Grid.ColumnDefinitions><ColumnDefinition Width="292"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+
+      <!-- Paginas: painel sobre a arte -->
+      <Grid x:Name="Corpo" Grid.Column="1" Visibility="Collapsed">
+        <Rectangle Margin="-8,0,0,0"><Rectangle.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="1,1"><GradientStop Color="#F2081B52" Offset="0"/><GradientStop Color="#F5050F33" Offset="1"/></LinearGradientBrush></Rectangle.Fill></Rectangle>
+        <Canvas Margin="-8,0,0,0" Height="92" VerticalAlignment="Top" ClipToBounds="True">
+          <Path Data="M0,0 L3000,0 L3000,50 L470,50 L432,84 L0,84 Z"><Path.Fill><LinearGradientBrush StartPoint="0,0" EndPoint="0.4,0"><GradientStop Color="#B30B5FCC" Offset="0"/><GradientStop Color="#33083A8C" Offset="1"/></LinearGradientBrush></Path.Fill></Path>
+          <Path Data="M0,84 L432,84 L470,50 L3000,50" Stroke="#6FD3FF" StrokeThickness="1.3" Opacity="0.8"/>
+          <Path Data="M0,88 L434,88 L472,54 L3000,54" Stroke="#2C5FB4" StrokeThickness="1" Opacity="0.8"/>
+          <Path Canvas.Left="44" Canvas.Top="31" Data="M12,0 L24,12 L12,24 L0,12 Z" Fill="#F2F7FF"/>
+          <Path Canvas.Left="62" Canvas.Top="31" Data="M0,0 L12,12 L0,24" Stroke="#6FD3FF" StrokeThickness="3"/>
+          <TextBlock x:Name="Titulo" Canvas.Left="88" Canvas.Top="24" FontFamily="{StaticResource Nobre}" FontSize="28"/>
+        </Canvas>
+      </Grid>
+
+      <!-- Menu -->
+      <DockPanel LastChildFill="False">
+        <StackPanel DockPanel.Dock="Top" Margin="44,46,0,26" IsHitTestVisible="False">
+          <TextBlock Text="Star Ocean" FontFamily="{StaticResource Nobre}" FontSize="35"/>
+          <TextBlock Text="Integrity and Faithlessness" FontFamily="{StaticResource Nobre}" FontSize="15" Foreground="{StaticResource Suave}" Margin="1,0,0,0"/>
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Top" x:Name="Menu">
+          <Button x:Name="BtJogar" Style="{StaticResource Principal}" Margin="44,0,34,18" Padding="0,12" FontSize="19" Content="Jogar" HorizontalContentAlignment="Center"/>
+          <RadioButton Style="{StaticResource Item}" GroupName="abas" x:Name="AbaInicio" Tag="&#xE80F;" Content="Início" IsChecked="True"/>
+          <RadioButton Style="{StaticResource Item}" GroupName="abas" x:Name="AbaSaves" Tag="&#xE74E;" Content="Saves"/>
+          <RadioButton Style="{StaticResource Item}" GroupName="abas" x:Name="AbaTrofeus" Tag="&#xE734;" Content="Troféus"/>
+          <RadioButton Style="{StaticResource Item}" GroupName="abas" x:Name="AbaLog" Tag="&#xE724;" Content="Enviar log"/>
+          <RadioButton Style="{StaticResource Item}" GroupName="abas" x:Name="AbaAtualizar" Tag="&#xE896;" Content="Atualizar"/>
+          <RadioButton Style="{StaticResource Item}" GroupName="abas" x:Name="AbaManut" Tag="&#xE90F;" Content="Manutenção"/>
+          <Button Style="{StaticResource ItemAcao}" x:Name="BtSair" Tag="&#xE7E8;" Content="Sair"/>
+        </StackPanel>
+        <StackPanel DockPanel.Dock="Bottom" Margin="44,0,20,22">
+          <StackPanel x:Name="Situacao"/>
+          <TextBlock x:Name="Versao" Style="{StaticResource Nota}" FontSize="13" Margin="0,8,0,0"/>
+        </StackPanel>
+      </DockPanel>
+
+      <!-- Inicio -->
+      <Grid Grid.Column="1" x:Name="PagInicio">
+        <Border x:Name="Novidades" HorizontalAlignment="Left" VerticalAlignment="Bottom" Width="480" Margin="10,0,0,26" Padding="22,16,62,18" BorderThickness="0,1,0,1" BorderBrush="{StaticResource Fio}">
+          <Border.Background><LinearGradientBrush StartPoint="0,0" EndPoint="1,0"><GradientStop Color="#F0061339" Offset="0"/><GradientStop Color="#E607184A" Offset="0.86"/><GradientStop Color="#0007184A" Offset="1"/></LinearGradientBrush></Border.Background>
+          <StackPanel x:Name="ListaNovidades"/>
+        </Border>
+      </Grid>
+
+      <Grid Grid.Column="1" x:Name="PagSaves" Visibility="Collapsed" Margin="36,104,20,0">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <DockPanel Margin="0,0,30,8">
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal">
+            <Button x:Name="BtBackup" Style="{StaticResource Principal}" Content="Fazer backup"/><Button x:Name="BtImportarZip" Content="Importar ZIP" Margin="8,0,0,0"/><Button x:Name="BtImportarPasta" Content="Importar pasta" Margin="8,0,0,0"/>
+          </StackPanel>
+          <TextBlock x:Name="ResumoSaves" Style="{StaticResource Nota}" VerticalAlignment="Center"/>
+        </DockPanel>
+        <ScrollViewer Grid.Row="1"><StackPanel Margin="0,0,20,60">
+          <TextBlock Style="{StaticResource Secao}" Margin="0,10,0,4" Text="Backups"/><StackPanel x:Name="ListaBackups"/>
+          <TextBlock Style="{StaticResource Secao}" Text="Saves do jogo"/><StackPanel x:Name="ListaSaves"/>
+        </StackPanel></ScrollViewer>
+      </Grid>
+
+      <Grid Grid.Column="1" x:Name="PagTrofeus" Visibility="Collapsed" Margin="36,104,20,0">
+        <Grid.RowDefinitions><RowDefinition Height="Auto"/><RowDefinition Height="*"/></Grid.RowDefinitions>
+        <DockPanel Margin="0,0,30,10">
+          <StackPanel DockPanel.Dock="Right" Orientation="Horizontal" VerticalAlignment="Center">
+            <Button x:Name="BtTrofeusTodos" Content="Todos"/><Button x:Name="BtTrofeusFaltam" Content="Faltam" Margin="8,0,0,0"/><Button x:Name="BtTrofeusGanhos" Content="Conquistados" Margin="8,0,0,0"/><Button x:Name="BtTrofeusGuia" Content="Guia em inglês" Margin="28,0,0,0"/>
+          </StackPanel>
+          <StackPanel VerticalAlignment="Center">
+            <TextBlock x:Name="ResumoTrofeus" FontSize="16"/>
+            <Grid Height="6" Width="200" HorizontalAlignment="Left" Margin="0,8,0,0"><Border Background="{StaticResource Campo}" CornerRadius="3"/><Border x:Name="BarraTrofeus" Background="{StaticResource Ciano}" CornerRadius="3" HorizontalAlignment="Left"/></Grid>
+          </StackPanel>
+        </DockPanel>
+        <ScrollViewer Grid.Row="1"><StackPanel x:Name="ListaTrofeus" Margin="0,0,20,60"/></ScrollViewer>
+      </Grid>
+
+      <ScrollViewer Grid.Column="1" x:Name="PagLog" Visibility="Collapsed" Margin="36,104,20,0">
+        <StackPanel Margin="0,0,20,60" MaxWidth="780" HorizontalAlignment="Left">
+          <TextBlock Style="{StaticResource Nota}" FontSize="15" Text="Junta o registro da última partida e os dados do PC em um arquivo ZIP. Seu nome de usuário, o nome do PC e as pastas são retirados. Saves não entram."/>
+          <TextBlock Style="{StaticResource Nota}" FontSize="15" Margin="0,10,0,0" Text="Nada é enviado sozinho: o GitHub abre com o texto preenchido, você revisa, anexa o ZIP e confirma. A página é pública."/>
+          <StackPanel x:Name="UltimaPartida" Margin="0,18,0,0"/>
+          <StackPanel Orientation="Horizontal" Margin="0,20,0,0"><Button x:Name="BtIssue" Style="{StaticResource Principal}" Content="Relatar no GitHub"/><Button x:Name="BtRelatorio" Content="Só criar o arquivo" Margin="8,0,0,0"/><Button x:Name="BtAbrirLogs" Content="Abrir pasta dos registros" Margin="8,0,0,0"/></StackPanel>
+          <TextBlock x:Name="NotaRepo" Style="{StaticResource Nota}" Margin="0,12,0,0" Text="Para relatar no GitHub, informe antes o projeto em Manutenção."/>
+        </StackPanel>
+      </ScrollViewer>
+
+      <ScrollViewer Grid.Column="1" x:Name="PagAtualizar" Visibility="Collapsed" Margin="36,104,20,0">
+        <StackPanel Margin="0,0,20,60" MaxWidth="780" HorizontalAlignment="Left">
+          <TextBlock x:Name="TextoVersao" FontSize="17"/>
+          <TextBlock x:Name="NotaAtualizar" Style="{StaticResource Nota}" Margin="0,4,0,0"/>
+          <StackPanel Orientation="Horizontal" Margin="0,16,0,0"><Button x:Name="BtAtualizar" Style="{StaticResource Principal}" Content="Procurar versão nova"/></StackPanel>
+          <Grid x:Name="Baixando" Height="6" Width="500" HorizontalAlignment="Left" Margin="0,18,0,0" Visibility="Collapsed"><Border Background="{StaticResource Campo}" CornerRadius="3"/><Border x:Name="Progresso" Background="{StaticResource Escolha}" CornerRadius="3" HorizontalAlignment="Left" Width="0"/></Grid>
+          <StackPanel x:Name="Historico" Margin="0,12,0,0"/>
+        </StackPanel>
+      </ScrollViewer>
+
+      <ScrollViewer Grid.Column="1" x:Name="PagManut" Visibility="Collapsed" Margin="36,104,20,0">
+        <StackPanel Margin="0,0,20,60">
+          <StackPanel x:Name="ListaManut"/>
+          <TextBlock Style="{StaticResource Secao}" Text="Espaço em disco"/>
+          <StackPanel x:Name="ListaCache"/>
+          <TextBlock Style="{StaticResource Secao}" Text="Projeto no GitHub"/>
+          <TextBlock Style="{StaticResource Nota}" Text="De onde vêm as versões novas e para onde vão os relatos, no formato dono/projeto."/>
+          <DockPanel Margin="0,10,0,0" LastChildFill="False"><TextBox x:Name="Repo" Width="320" AutomationProperties.Name="Projeto no GitHub"/><Button x:Name="BtRepo" Content="Salvar" Margin="8,0,0,0"/></DockPanel>
+          <TextBlock Style="{StaticResource Secao}" Text="Este computador"/>
+          <TextBlock x:Name="TextoSistema" Style="{StaticResource Nota}" LineHeight="23"/>
+        </StackPanel>
+      </ScrollViewer>
+    </Grid>
+
+    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right" VerticalAlignment="Top">
+      <Button Style="{StaticResource Barra}" x:Name="Minimizar" Content="&#xE921;" AutomationProperties.Name="Minimizar"/>
+      <Button Style="{StaticResource Barra}" x:Name="Maximizar" Content="&#xE922;" AutomationProperties.Name="Tela cheia"/>
+      <Button Style="{StaticResource Barra}" x:Name="Fechar" Content="&#xE8BB;" AutomationProperties.Name="Fechar"/>
+    </StackPanel>
+
+    <Border x:Name="Dicas" HorizontalAlignment="Right" VerticalAlignment="Bottom" Margin="0,0,0,0" Padding="18,8,22,10" Background="#FF061339" CornerRadius="3" Visibility="Collapsed"><TextBlock x:Name="DicasTexto" FontSize="13" Foreground="{StaticResource Suave}" Text="A  escolher     B  voltar     LB / RB  trocar de tela     Start  jogar"/></Border>
+
+    <Border x:Name="Aviso" Background="#F2102E70" BorderBrush="{StaticResource Ciano}" BorderThickness="1" CornerRadius="3" Padding="18,12" MaxWidth="640" HorizontalAlignment="Center" VerticalAlignment="Bottom" Margin="0,0,0,56" Visibility="Collapsed"><TextBlock x:Name="AvisoTexto" TextWrapping="Wrap"/></Border>
+    <Grid x:Name="Dialogo" Background="#D9030818" Visibility="Collapsed" KeyboardNavigation.TabNavigation="Cycle" KeyboardNavigation.DirectionalNavigation="Contained">
+      <Border Background="#0A2160" BorderBrush="{StaticResource Ciano}" BorderThickness="0,1,0,1" Padding="30,26" Width="540" HorizontalAlignment="Center" VerticalAlignment="Center">
+        <StackPanel>
+          <TextBlock x:Name="DlgTitulo" FontFamily="{StaticResource Nobre}" FontSize="24" TextWrapping="Wrap"/>
+          <TextBlock x:Name="DlgTexto" Style="{StaticResource Nota}" FontSize="15" LineHeight="22" Margin="0,10,0,24"/>
+          <StackPanel Orientation="Horizontal" HorizontalAlignment="Right"><Button x:Name="DlgNao" Content="Cancelar" IsCancel="True"/><Button x:Name="DlgSim" Style="{StaticResource Principal}" Margin="8,0,0,0"/></StackPanel>
+        </StackPanel>
+      </Border>
+    </Grid>
+  </Grid>
+</Window>

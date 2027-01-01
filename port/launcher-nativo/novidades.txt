@@ -1,0 +1,45 @@
+# 0.9.0 | 01/01/2027
+- O launcher prepara o jogo sozinho, a partir da sua cópia extraída do PS4
+- Primeira abertura guiada: escolha o jogo e aperte Jogar
+- Avisa se a pasta do jogo está incompleta ou é de outra versão
+
+# 0.8.1 | 01/01/2027
+- Corrigida a causa de quedas raras ao abrir o jogo
+- O registro de cada partida anota melhor a memória e as travadas
+
+# 0.8.0 | 01/01/2027
+- Configurações mostra um controle de Xbox, com as linhas nos lugares certos
+- Tela de título: "PRESSIONE O BOTÃO MENU" (START no Xbox 360)
+- Botões do Xbox também na imagem do tutorial de habilidades
+- A ajuda do mapa cita o botão dos dois controles
+
+# 0.7.0 | 01/01/2027
+- O jogo mostra os botões do Xbox: A, B, X, Y, LB, RB, LT e RT
+- Nova opção "Ícones dos botões" (L3 + R3, aba Controle): automático, Xbox ou PlayStation
+- Janela de salvar e carregar em português
+
+# 0.6.0 | 01/01/2027
+- Troféus: aviso na tela quando você ganha um
+- Lista no menu do jogo (L3 + R3) e aqui, com dica e contagem
+- Chefes e finais ficam escondidos até você pedir
+
+# 0.5.1 | 01/01/2027
+- Letras, ícones e molduras lisos em 1440p e 4K
+- Em 1080p a imagem continua igual
+
+# 0.5.0 | 01/01/2027
+- Nova opção Resolução: 1080p, 1440p e 4K
+- Fica no menu do jogo (L3 + R3), aba Gráficos
+- Vale a partir da próxima vez que o jogo abrir
+
+# 0.4.0 | 01/01/2027
+- Menu novo dentro do jogo: segure L3 + R3
+- Vídeo, gráficos, controle e saída, tudo pelo controle
+- O jogo fica pausado enquanto o menu está aberto, até nas batalhas
+- Novas opções: tela cheia, monitor, nitidez e suavizar serrilhado
+
+# 0.3.0 | 01/01/2027
+- Launcher novo, com backup de saves, envio de log e atualização
+- Jogo em português, com itens, magias e golpes em inglês
+- Efeitos de 81 lugares já compilados: menos travadas
+- Menu de teste: hora do dia, batalhas e viagem entre lugares

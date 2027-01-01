@@ -1,0 +1,33 @@
+STAR OCEAN 5 - PORT NATIVO PARA WINDOWS
+
+O jogo não vem aqui. Você precisa da sua própria cópia, já extraída do PS4:
+CUSA03219, versão 01.00, sem alterações (cerca de 30 GB).
+
+COMO COMEÇAR
+1. Extraia este ZIP numa pasta sua (não em Arquivos de Programas).
+2. Abra "Star Ocean 5.exe" e aperte "Escolher o jogo".
+3. Escolha o eboot.bin na pasta do jogo. O launcher confere e prepara tudo.
+4. Aperte Jogar.
+
+Nada é escrito na pasta do jogo. Ela precisa continuar no lugar, porque o
+jogo lê os arquivos de lá.
+
+O QUE O PC PRECISA
+- Windows 10 ou 11 de 64 bits e processador com AVX2
+- Placa de vídeo com Vulkan e driver atualizado
+- 16 GB de memória ou mais
+Testado só em Windows 11, Ryzen 7 5700X3D, RTX 5070 e 32 GB. Em outras
+placas, não sabemos como fica.
+
+BOM SABER
+- Nas primeiras horas pode haver engasgos curtos, enquanto os efeitos
+  gráficos são preparados. Eles ficam guardados para a próxima vez.
+- O Windows pode avisar que o programa é desconhecido: ele não é assinado.
+- Os saves ficam em "user". O launcher faz backup antes de cada partida.
+- Sem a pasta "traducao\arquivos", o jogo abre em inglês.
+- Dentro do jogo, segure L3 e R3 juntos para abrir as opções do port.
+
+LICENÇA
+O motor deriva do bbport e usa a GPL 2.0 ou posterior. As licenças estão em
+"programa\licencas". Projeto de fãs, sem ligação com a Square Enix, a
+tri-Ace ou a Sony.

@@ -1,80 +1,181 @@
-# Launcher para Star Ocean 5 no Windows
+<p align="center"><img alt="Star Ocean 5, native PC port" src="docs/images/0.9.0/banner.png" width="820"></p>
 
-Launcher em português para rodar **Star Ocean: Integrity and Faithlessness** (PS4) no Windows, com
-uma versão do [shadPS4](https://github.com/shadps4-emu/shadPS4) ajustada para este jogo.
+<h1 align="center">Star Ocean 5: Integrity and Faithlessness — Native PC Port</h1>
+<p align="center"><b>Windows x64 · Vulkan · v0.9.0</b> · play your own PS4 copy, without an emulator.<br>
+<a href="#-english">English</a> · <a href="#-português">Português</a></p>
 
-![Tela inicial do launcher](docs/inicio.png)
+<p align="center">
+<a href="https://github.com/LUUKASR1/so5-launcher/releases/latest"><img alt="Release 0.9.0" src="docs/badges/release.svg"></a>
+<img alt="Windows x64, Vulkan" src="docs/badges/windows.svg">
+<img alt="Up to 4K, 60 FPS" src="docs/badges/video.svg">
+<br>
+<img alt="Game version CUSA03219 01.00" src="docs/badges/game.svg">
+<img alt="Launcher in Portuguese" src="docs/badges/lang.svg">
+<a href="LICENSE"><img alt="License GPL-2.0-or-later" src="docs/badges/license.svg"></a>
+<a href="https://github.com/LUUKASR1/so5-launcher/issues"><img alt="Help welcome" src="docs/badges/help.svg"></a>
+</p>
 
-> **Este projeto não inclui o jogo, chaves nem arquivos da Sony ou da Square Enix.** Você precisa de
-> uma cópia extraída do seu próprio PS4. Não peça nem compartilhe cópias aqui.
+<p align="center">
+<a href="https://github.com/LUUKASR1/so5-launcher/releases/latest"><b>⬇️ Download v0.9.0</b></a> ·
+<a href="#before--after">Before / After</a> ·
+<a href="#gallery">Gallery</a> ·
+<a href="#-compatibility">🎮 Compatibility</a> ·
+<a href="https://github.com/LUUKASR1/so5-launcher/issues">🐞 Report an Issue</a>
+</p>
 
-## O que funciona
+---
 
-| Recurso | Situação |
+## 🇺🇸 English
+
+> **No game files, updates, firmware, keys, saves or converted game code are distributed.** You need your own copy, already extracted from your PS4. Independent fan project, not affiliated with Square Enix, tri-Ace or Sony.
+>
+> The program is not signed, so Windows may say it is unknown. The SHA-256 of every file is on the release page.
+
+### ✨ What's in v0.9.0
+
+- 🖥️ **Native, no emulator:** the game's own code runs directly on the processor, on top of an engine made for PC that draws with Vulkan.
+- 🚀 **First start in two steps:** pick the game, press Play. The launcher checks your copy and prepares it in about a second.
+- 🔎 **Resolution up to 4K:** 1080p, 1440p or 2160p, with smooth letters above 1080p.
+- 🎮 **Xbox buttons in the game:** prompts, menus, title and tutorials follow the controller in your hands. PlayStation icons stay available.
+- ⚙️ **Options menu inside the game:** hold **L3 + R3** for a moment. Video, sharpness, anti-aliasing, texture filter, rumble and dead zone.
+- 🏆 **Trophies without keys:** all 41, with pictures from your own copy, progress counters and hints.
+- 💾 **Save backup** before every session, with one-click restore.
+
+This replaces the older shadPS4-based launcher, which stays available as [0.22.5-so5.1](https://github.com/LUUKASR1/so5-launcher/releases/tag/0.22.5-so5.1).
+
+### 🎮 Compatibility
+
+| | Status |
 |---|---|
-| Launcher: configurações, saves, troféus, cache, DLC e relatórios | Pronto, testado com arquivos de exemplo |
-| Correção do travamento ao iniciar (textura BC6H) | Incluída no motor |
-| Jogo do início ao fim, gráficos e 60 FPS | **Ainda não validado pelo projeto** |
-| FSR 1 com nitidez, HDR e V-Sync | Opções do motor, expostas no launcher |
-| DLSS | Não há |
+| **CUSA03219 · 01.00**, unmodified | ✅ Works |
+| Other versions, updates or modified executables | ⛔ Refused, with a message |
+| Encrypted `.pkg` | ⛔ Not opened: use the extracted folder |
+| **NVIDIA** RTX 5070 · Windows 11 | ✅ Tested, 60 FPS |
+| AMD, Intel and weaker NVIDIA cards | ⚪ Untested, reports welcome |
+| Mouse and keyboard | ⛔ Not yet, a controller is needed |
+| Finished from start to end credits | ⚪ Not confirmed yet |
 
-## Requisitos
+Everything was tested on **one computer** (Ryzen 7 5700X3D, RTX 5070, 32 GB). On yours it may behave differently.
 
-- Windows 11 de 64 bits
-- Processador com AVX2
-- Placa de vídeo com Vulkan e driver atualizado
-- O jogo extraído do seu PS4 (CUSA03219 ou CUSA03246), com `eboot.bin` e `sce_sys` na mesma pasta
+### 📥 Quick Start
 
-## Como usar
+1. Download `so5-nativo-win64.zip` from [Releases](https://github.com/LUUKASR1/so5-launcher/releases/latest) and extract it to a folder of yours, not inside Program Files.
+2. Open `Star Ocean 5.exe`, press **Escolher o jogo** (choose the game) and pick `eboot.bin` inside your extracted game folder.
+3. Press **Jogar** (play).
 
-1. Baixe `Star-Ocean-5-Launcher-win64.zip` na página de *Releases* e extraia em uma pasta comum,
-   fora de `Arquivos de Programas`.
-2. Abra `Star Ocean 5.exe` e escolha a pasta do jogo.
-3. Clique em **Jogar**. Durante o jogo, F3 abre as opções do motor.
+You need 64-bit Windows 10 or 11, a processor with AVX2, a Vulkan graphics card with an up-to-date driver, about 30 GB for the game, and a controller. We suggest 16 GB of memory or more.
 
-O Windows pode avisar que o programa é desconhecido, porque ele não tem assinatura digital. Confira o
-SHA-256 do arquivo com o que aparece na página da versão.
+**Good to know**
+- The launcher and the options menu are in Portuguese. The game itself opens in English.
+- In the first hours there may be short hitches while graphics effects are prepared. They are saved for the next time.
+- Nothing is written to the game folder. Keep it in place: the game reads its files from there.
 
-### Saves, troféus e DLC
+### Before / After
 
-- **Saves:** o launcher faz backup antes de cada partida e importa saves já descriptografados. Save
-  criptografado do PS4 é recusado, porque a chave fica no console.
-- **Troféus:** precisam da chave de troféus do seu próprio console.
-- **DLC:** cada DLC extraída fica em sua pasta, dentro de uma pasta `CUSA03219`. PKG não é lido.
+**1 — Same spot, 1080p and 4K** (a detail, enlarged, on a 1440p screen)
 
-![Tela de configurações](docs/configuracoes.png)
+<p align="center"><img alt="1080p and 4K side by side" src="docs/images/0.9.0/compare-4k.png" width="820"></p>
 
-## Relatar um problema
+**2 — Letters at 1440p, before and after the fix**
 
-No launcher, use **Manutenção > Relatar no GitHub**. Ele cria um ZIP com os logs e abre a página
-preenchida. O ZIP não leva chaves nem contas e tira seu nome de usuário e e-mails, mas mostra o
-caminho das suas pastas: abra e confira antes de anexar. As issues são públicas.
+<p align="center"><img alt="Jagged and smooth letters side by side" src="docs/images/0.9.0/compare-letters.png" width="820"></p>
 
-## Compilar
+### Gallery
 
-Você precisa do Git e do Visual Studio Build Tools 2022 com C++, CMake e clang.
+<table>
+<tr>
+<td align="center"><img src="docs/images/0.9.0/game-city.jpg" width="400"><br><sub>City</sub></td>
+<td align="center"><img src="docs/images/0.9.0/game-field.jpg" width="400"><br><sub>Field</sub></td>
+</tr>
+<tr>
+<td align="center"><img src="docs/images/0.9.0/game-battle.jpg" width="400"><br><sub>Battle</sub></td>
+<td align="center"><img src="docs/images/0.9.0/game-xbox.jpg" width="400"><br><sub>The game's own menu with an Xbox controller</sub></td>
+</tr>
+</table>
 
-```bat
-obter-motor.cmd
-compilar.cmd
-powershell -ExecutionPolicy Bypass -File launcher\empacotar.ps1
-```
+<p align="center"><img src="docs/images/0.9.0/menu-graphics.jpg" width="820"><br><sub>The port's options menu (hold L3 + R3)</sub></p>
 
-O resultado fica em `dist`. Para testar só a lógica do launcher, rode `launcher\testar.cmd`.
+<table>
+<tr>
+<td align="center"><img src="docs/images/0.9.0/launcher-first.png" width="270"><br><sub>First start</sub></td>
+<td align="center"><img src="docs/images/0.9.0/launcher-trophies.png" width="270"><br><sub>Trophies and hints</sub></td>
+<td align="center"><img src="docs/images/0.9.0/launcher-saves.png" width="270"><br><sub>Saves and backups</sub></td>
+</tr>
+</table>
 
-| Pasta | Conteúdo |
+<sub>Some pictures show the game in Brazilian Portuguese. That is a separate fan translation, made by other people, and it is not included.</sub>
+
+### ❓ Questions
+
+- **It says the game is from another version.** The port works with CUSA03219 01.00 only, with no update and no changes to `eboot.bin`.
+- **It says files are missing.** The copy was interrupted or incomplete. Copy or extract the game again.
+- **Can I use my PS4 saves?** Yes, if they are already decrypted: **Saves > Importar pasta** or **Importar ZIP**.
+- **The game closed by itself.** Open **Enviar log** in the launcher. It creates a ZIP without your user name or e-mail and opens the report page filled in. Check the ZIP before attaching: issues are public.
+
+### 🔧 Source code and credits
+
+- This page has the launcher and the scripts. The complete source of the engine, with every dependency it compiles, is in `so5-nativo-fonte.zip`, on the release page. See [COMPILAR.md](COMPILAR.md).
+- The engine is a modified version of [bbport](https://github.com/deadinside28/bloodborne_pc), the native port of Bloodborne, whose graphics layer started from [shadPS4](https://github.com/shadps4-emu/shadPS4). Without them this port would not exist.
+- License: [GPL-2.0-or-later](LICENSE). Libraries and their licenses are in `programa\licencas`, inside the package.
+
+---
+
+## 🇧🇷 Português
+
+> **Nenhum arquivo do jogo, atualização, firmware, chave, save ou código convertido do jogo é distribuído.** Você precisa da sua própria cópia, já extraída do seu PS4. Projeto independente de fãs, sem vínculo com a Square Enix, a tri-Ace ou a Sony.
+>
+> O programa não é assinado, então o Windows pode dizer que ele é desconhecido. O SHA-256 de cada arquivo está na página da versão.
+
+### ✨ O que há na v0.9.0
+
+- 🖥️ **Nativo, sem emulador:** o código do próprio jogo roda direto no processador, sobre um motor feito para PC que desenha com Vulkan.
+- 🚀 **Primeira abertura em dois passos:** escolha o jogo e aperte Jogar. O launcher confere a sua cópia e prepara tudo em cerca de um segundo.
+- 🔎 **Resolução até 4K:** 1080p, 1440p ou 2160p, com letras lisas acima de 1080p.
+- 🎮 **Botões do Xbox no jogo:** frases, menus, título e tutoriais seguem o controle que está na sua mão. Os ícones do PlayStation continuam disponíveis.
+- ⚙️ **Menu de opções dentro do jogo:** segure **L3 + R3** por um instante. Vídeo, nitidez, serrilhado, filtro de texturas, vibração e zona morta.
+- 🏆 **Troféus sem chave:** os 41, com imagens da sua própria cópia, contagem do progresso e dicas.
+- 💾 **Backup dos saves** antes de cada partida, com restauração em um clique.
+
+Esta versão substitui o launcher antigo, feito sobre o shadPS4, que continua disponível como [0.22.5-so5.1](https://github.com/LUUKASR1/so5-launcher/releases/tag/0.22.5-so5.1).
+
+### 🎮 Compatibilidade
+
+| | Situação |
 |---|---|
-| `launcher` | Launcher em C# e WPF, com os testes |
-| `patches` | Mudanças feitas no shadPS4 v0.22.5 |
-| `docs` | Imagens desta página |
+| **CUSA03219 · 01.00**, sem alterações | ✅ Funciona |
+| Outras versões, atualizações ou executável modificado | ⛔ Recusado, com aviso |
+| `.pkg` criptografado | ⛔ Não abre: use a pasta extraída |
+| **NVIDIA** RTX 5070 · Windows 11 | ✅ Testado, 60 FPS |
+| AMD, Intel e placas NVIDIA mais fracas | ⚪ Sem teste, relatos são bem-vindos |
+| Mouse e teclado | ⛔ Ainda não, é preciso um controle |
+| Jogo do começo aos créditos finais | ⚪ Ainda não confirmado |
 
-## Licença e créditos
+Tudo foi testado em **um único computador** (Ryzen 7 5700X3D, RTX 5070, 32 GB). No seu pode ser diferente.
 
-- Launcher e scripts: GPL-2.0-or-later, veja [LICENSE](LICENSE).
-- Motor: shadPS4, GPL-2.0-or-later, dos autores do shadPS4. O código completo usado em cada versão
-  vai junto na página da versão, em `motor-fonte.zip`.
-- A correção BC6H é uma adaptação do patch de Itsyuka, publicado na
-  [lista de compatibilidade do shadPS4](https://github.com/shadps4-compatibility/shadps4-game-compatibility/issues/510).
+### 📥 Como começar
 
-Star Ocean é marca da Square Enix e PS4 é marca da Sony. Este é um projeto de fãs, sem ligação com
-essas empresas nem com a equipe do shadPS4. Não leve ao shadPS4 problemas desta versão modificada.
+1. Baixe `so5-nativo-win64.zip` em [Releases](https://github.com/LUUKASR1/so5-launcher/releases/latest) e extraia numa pasta sua, fora de Arquivos de Programas.
+2. Abra `Star Ocean 5.exe`, aperte **Escolher o jogo** e escolha o `eboot.bin` dentro da pasta do jogo extraído.
+3. Aperte **Jogar**.
+
+Você precisa de Windows 10 ou 11 de 64 bits, processador com AVX2, placa de vídeo com Vulkan e driver atualizado, cerca de 30 GB para o jogo e um controle. Sugerimos 16 GB de memória ou mais.
+
+**Bom saber**
+- O jogo abre em inglês. O launcher e o menu de opções são em português.
+- Nas primeiras horas pode haver engasgos curtos, enquanto os efeitos gráficos são preparados. Eles ficam guardados para a próxima vez.
+- Nada é escrito na pasta do jogo. Ela precisa continuar no lugar, porque o jogo lê os arquivos de lá.
+
+As [comparações](#before--after) e a [galeria](#gallery) estão na parte em inglês. Algumas fotos mostram o jogo em português do Brasil: é uma tradução de fãs separada, feita por outras pessoas, e não vem incluída.
+
+### ❓ Perguntas
+
+- **Diz que o jogo é de outra versão.** O port funciona só com a CUSA03219 01.00, sem atualização e sem mudanças no `eboot.bin`.
+- **Diz que faltam arquivos.** A cópia foi interrompida ou está incompleta. Copie ou extraia o jogo de novo.
+- **Posso usar meus saves do PS4?** Sim, se já estiverem descriptografados: **Saves > Importar pasta** ou **Importar ZIP**.
+- **O jogo fechou sozinho.** Abra **Enviar log** no launcher. Ele cria um ZIP sem seu nome de usuário nem e-mail e abre a página do relato preenchida. Confira o ZIP antes de anexar: os relatos são públicos.
+
+### 🔧 Código-fonte e créditos
+
+- Esta página tem o launcher e os scripts. O código completo do motor, com tudo o que ele compila junto, está em `so5-nativo-fonte.zip`, na página da versão. Veja [COMPILAR.md](COMPILAR.md).
+- O motor é uma versão modificada do [bbport](https://github.com/deadinside28/bloodborne_pc), o port nativo de Bloodborne, cuja parte gráfica começou do [shadPS4](https://github.com/shadps4-emu/shadPS4). Sem eles este port não existiria.
+- Licença: [GPL-2.0-or-later](LICENSE). As bibliotecas e suas licenças estão em `programa\licencas`, dentro do pacote.

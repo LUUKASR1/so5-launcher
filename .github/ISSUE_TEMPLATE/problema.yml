@@ -6,7 +6,7 @@ body:
   - type: markdown
     attributes:
       value: |
-        O jeito mais fácil é usar **Manutenção > Relatar no GitHub** no launcher, que preenche quase tudo.
+        O jeito mais fácil é usar **Enviar log > Relatar no GitHub** no launcher, que preenche quase tudo.
         Esta página é pública: confira o ZIP antes de anexar.
   - type: dropdown
     id: onde
@@ -29,9 +29,9 @@ body:
   - type: input
     id: versao
     attributes:
-      label: Versão do motor
-      description: Aparece na aba Jogar.
-      placeholder: 0.22.5-so5.1
+      label: Versão do port
+      description: Aparece embaixo do menu do launcher.
+      placeholder: 0.9.0
     validations:
       required: true
   - type: textarea
@@ -46,7 +46,7 @@ body:
     id: relatorio
     attributes:
       label: Relatório
-      description: Arraste aqui o ZIP criado em Manutenção > Criar relatório.
+      description: Arraste aqui o ZIP criado em Enviar log > Só criar o arquivo.
   - type: checkboxes
     id: confirma
     attributes:
