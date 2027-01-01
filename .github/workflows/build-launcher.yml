@@ -1,0 +1,52 @@
+name: Build Windows Launcher
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [main]
+    paths:
+      - 'port/launcher-nativo/**'
+      - 'recomplauncher.json'
+      - '.github/workflows/build-launcher.yml'
+
+jobs:
+  build:
+    runs-on: windows-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Locate Roslyn csc.exe
+        id: csc
+        shell: pwsh
+        run: |
+          $vswhere = "${env:ProgramFiles(x86)}\Microsoft Visual Studio\Installer\vswhere.exe"
+          $install = & $vswhere -latest -products * -requires Microsoft.Component.MSBuild -property installationPath
+          if (-not $install) { throw "Visual Studio Build Tools not found" }
+          $csc = Join-Path $install "MSBuild\Current\Bin\Roslyn\csc.exe"
+          if (-not (Test-Path $csc)) { throw "csc.exe not found at $csc" }
+          echo "path=$csc" >> $env:GITHUB_OUTPUT
+
+      - name: Run launcher tests
+        shell: cmd
+        run: |
+          set "CSC=${{ steps.csc.outputs.path }}"
+          set "OUT=%TEMP%\so5-nativo-testes"
+          if not exist "%OUT%" mkdir "%OUT%"
+          "%CSC%" /nologo /langversion:latest /warnaserror+ /out:"%OUT%\motor-falso.exe" "port\launcher-nativo\src\MotorFalso.cs" || exit /b 1
+          "%CSC%" /nologo /langversion:latest /warnaserror+ /out:"%OUT%\testes.exe" /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll /r:System.Net.Http.dll /r:System.Web.Extensions.dll /r:System.Management.dll "port\launcher-nativo\src\Core.cs" "port\launcher-nativo\src\Converter.cs" "port\launcher-nativo\src\RecompAch.cs" "port\launcher-nativo\src\Tests.cs" || exit /b 1
+          "%OUT%\testes.exe" "%OUT%" "%OUT%\motor-falso.exe" "nativo\rodar.sh"
+
+      - name: Build Star Ocean 5.exe
+        shell: cmd
+        run: |
+          set "CSC=${{ steps.csc.outputs.path }}"
+          set "WPF=C:\Windows\Microsoft.NET\Framework64\v4.0.30319\WPF"
+          if not exist build-out mkdir build-out
+          "%CSC%" /nologo /langversion:latest /warnaserror+ /optimize+ /target:winexe /platform:x64 /out:"build-out\Star Ocean 5.exe" /win32icon:"port\launcher-nativo\recursos\icone.ico" /win32manifest:"port\launcher-nativo\src\app.manifest" /resource:"port\launcher-nativo\src\Janela.xaml",Janela.xaml /resource:"port\launcher-nativo\recursos\icone.ico",icone.ico /lib:"%WPF%" /r:PresentationFramework.dll /r:PresentationCore.dll /r:WindowsBase.dll /r:UIAutomationTypes.dll /r:UIAutomationProvider.dll /r:System.Xaml.dll /r:System.Windows.Forms.dll /r:System.IO.Compression.dll /r:System.IO.Compression.FileSystem.dll /r:System.Net.Http.dll /r:System.Web.Extensions.dll /r:System.Management.dll "port\launcher-nativo\src\Core.cs" "port\launcher-nativo\src\Converter.cs" "port\launcher-nativo\src\RecompAch.cs" "port\launcher-nativo\src\App.cs"
+
+      - name: Upload artifact
+        uses: actions/upload-artifact@v4
+        with:
+          name: so5-launcher-win64
+          path: build-out/Star Ocean 5.exe
+          if-no-files-found: error

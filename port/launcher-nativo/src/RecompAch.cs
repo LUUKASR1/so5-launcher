@@ -52,7 +52,7 @@ namespace So5
         RecompAchBridge(string userDir, string version, string expectedTitleId, string sessionEnv, string testFile, string testLogDir)
         {
             this.userDir = userDir;
-            this.version = string.IsNullOrWhiteSpace(version) ? "0.9.0" : version.Trim();
+            this.version = string.IsNullOrWhiteSpace(version) ? "0.9.1" : version.Trim();
             this.expectedTitleId = expectedTitleId;
             this.sessionEnv = sessionEnv;
             this.testFile = testFile;

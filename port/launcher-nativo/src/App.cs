@@ -24,7 +24,7 @@ using So5;
 using IOPath = System.IO.Path;
 
 [assembly: AssemblyTitle("Star Ocean 5")]
-[assembly: AssemblyVersion("0.9.0.0")]
+[assembly: AssemblyVersion("0.9.1.0")]
 
 static class Program
 {
