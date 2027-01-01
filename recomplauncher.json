@@ -1,0 +1,454 @@
+{
+  "$schema": "https://recomplauncher.com/schema/recomplauncher.json",
+  "format": 1,
+  "name": "Star Ocean 5: Integrity and Faithlessness",
+  "repo": "LUUKASR1/StarOcean5PTBR-Win",
+  "inputs": [
+    {
+      "id": "game",
+      "label": "Star Ocean 5 PS4 copy (CUSA03219, version 01.00)",
+      "help": "Your extracted European PS4 game folder containing eboot.bin and sce_sys/param.sfo. Encrypted .pkg files are not supported. Compatible with DHverso's separate PT-BR v1.9.4 patch (not included).",
+      "role": "game",
+      "formats": [
+        { "type": "folder" }
+      ],
+      "check": {
+        "file": "eboot.bin",
+        "ids": ["CUSA03219"]
+      }
+    }
+  ],
+  "prepare": {
+    "program": ["Star Ocean 5.exe"],
+    "args": ["--preparar", "--jogo={input:game}", "--pasta={data}"],
+    "label": "Preparing Star Ocean 5 from your PS4 copy",
+    "done": ["{data}/out/boot-linked.bin", "{data}/out/content.bin"]
+  },
+  "start": {
+    "program": ["Star Ocean 5.exe"],
+    "args": ["--jogar", "--pasta={data}"],
+    "opens": "game"
+  },
+  "config": [
+    {
+      "id": "main",
+      "format": "ini",
+      "file": [{ "path": "{data}/dados/bbport.ini" }]
+    }
+  ],
+  "settings": [
+    {
+      "id": "output_res",
+      "label": "Resolution",
+      "group": "Video",
+      "help": "Output resolution. Changes apply the next time the game opens.",
+      "choices": [
+        { "label": "Auto (Monitor)", "set": { "output_res": "auto" } },
+        { "label": "720p", "set": { "output_res": "1280x720" } },
+        { "label": "1080p", "set": { "output_res": "1920x1080" } },
+        { "label": "1440p", "set": { "output_res": "2560x1440" } },
+        { "label": "4K (2160p)", "set": { "output_res": "3840x2160" } }
+      ],
+      "defaults": { "output_res": "auto" }
+    },
+    {
+      "id": "anti_aliasing",
+      "label": "Anti-Aliasing",
+      "group": "Video",
+      "help": "Edge smoothing method.",
+      "choices": [
+        { "label": "Auto", "set": { "anti_aliasing": "auto" } },
+        { "label": "Game", "set": { "anti_aliasing": "game" } },
+        { "label": "FXAA", "set": { "anti_aliasing": "fxaa" } },
+        { "label": "SMAA", "set": { "anti_aliasing": "smaa" } },
+        { "label": "Off", "set": { "anti_aliasing": "off" } }
+      ],
+      "defaults": { "anti_aliasing": "auto" }
+    },
+    {
+      "id": "sharpen",
+      "label": "Sharpening",
+      "group": "Video",
+      "help": "Enables image sharpening.",
+      "choices": [
+        { "label": "Off", "set": { "sharpen": "0" } },
+        { "label": "On", "set": { "sharpen": "1" } }
+      ],
+      "defaults": { "sharpen": "0" }
+    },
+    {
+      "id": "texture_quality",
+      "label": "Texture Quality",
+      "group": "Video",
+      "help": "Texture detail level.",
+      "choices": [
+        { "label": "Auto", "set": { "texture_quality": "auto" } },
+        { "label": "Full", "set": { "texture_quality": "full" } },
+        { "label": "Half", "set": { "texture_quality": "half" } },
+        { "label": "Quarter", "set": { "texture_quality": "quarter" } }
+      ],
+      "defaults": { "texture_quality": "auto" }
+    },
+    {
+      "id": "show_fps",
+      "label": "FPS Counter",
+      "group": "Video",
+      "help": "Shows the frame rate counter inside the game.",
+      "choices": [
+        { "label": "Off", "set": { "show_fps": "0" } },
+        { "label": "On", "set": { "show_fps": "1" } }
+      ],
+      "defaults": { "show_fps": "0" }
+    }
+  ],
+  "saves": [
+    "{data}/user/savedata",
+    "{data}/user/trophy",
+    "{data}/user/trophies.jsonl"
+  ],
+  "folders": {
+    "logs": [{ "path": "{data}/logs" }]
+  },
+  "exit_codes": {
+    "20": "The game isn't prepared yet. Press Set Up on the game's page and choose your extracted CUSA03219 folder."
+  },
+  "system": {
+    "windows": {
+      "version": "10",
+      "graphics": { "vulkan": "1.3" },
+      "minimum": {
+        "cpu_features": ["avx2"],
+        "ram": "16 GB",
+        "storage": "30 GB"
+      }
+    }
+  },
+  "achievements": [
+    {
+      "id": 1,
+      "title": "Hero of Sthal",
+      "description": "Drive off the Eitalon attacking Sthal.",
+      "points": 5,
+      "type": "progression",
+      "event": "so5_trophy_1",
+      "icon": "sword:blue"
+    },
+    {
+      "id": 2,
+      "title": "Pavine Breaker",
+      "description": "Defeat Pavine in the Eihied Mountains.",
+      "points": 5,
+      "type": "progression",
+      "event": "so5_trophy_2",
+      "icon": "sword:blue"
+    },
+    {
+      "id": 3,
+      "title": "Der-Suul Dethroned",
+      "description": "Defeat Der-Suul at the Trei'kur Slaughtery.",
+      "points": 5,
+      "type": "progression",
+      "event": "so5_trophy_3",
+      "icon": "swords:blue"
+    },
+    {
+      "id": 4,
+      "title": "Thoras Vanquished",
+      "description": "Defeat Thoras in the parallel dimension.",
+      "points": 5,
+      "type": "progression",
+      "event": "so5_trophy_4",
+      "icon": "swords:purple"
+    },
+    {
+      "id": 5,
+      "title": "Alma's Fall",
+      "description": "Defeat General Alma in the throne room and finish the story.",
+      "points": 25,
+      "type": "win",
+      "event": "so5_trophy_5",
+      "icon": "crown:gold"
+    },
+    {
+      "id": 6,
+      "title": "Skybound Nemesis",
+      "description": "Defeat Gabriel Celeste in the Maze of Tribulations.",
+      "points": 25,
+      "event": "so5_trophy_6",
+      "icon": "skull:purple"
+    },
+    {
+      "id": 7,
+      "title": "Slayer of the Divine",
+      "description": "Defeat the Ethereal Queen in the Maze of Tribulations.",
+      "points": 50,
+      "event": "so5_trophy_7",
+      "icon": "crown:red"
+    },
+    {
+      "id": 8,
+      "title": "Forever Together",
+      "description": "Watch Miki's ending.",
+      "points": 10,
+      "event": "so5_trophy_8",
+      "icon": "heart:pink"
+    },
+    {
+      "id": 9,
+      "title": "Your Will Endures",
+      "description": "Watch Victor's ending.",
+      "points": 10,
+      "event": "so5_trophy_9",
+      "icon": "shield:blue"
+    },
+    {
+      "id": 10,
+      "title": "Priorities in Order",
+      "description": "Watch Fiore's ending.",
+      "points": 10,
+      "event": "so5_trophy_10",
+      "icon": "magic:purple"
+    },
+    {
+      "id": 11,
+      "title": "Crossing the Stars",
+      "description": "Watch Emmerson's ending.",
+      "points": 10,
+      "event": "so5_trophy_11",
+      "icon": "compass:cyan"
+    },
+    {
+      "id": 12,
+      "title": "Alone with Anne",
+      "description": "Watch Anne's ending.",
+      "points": 10,
+      "event": "so5_trophy_12",
+      "icon": "heart:blue"
+    },
+    {
+      "id": 13,
+      "title": "Relia's Happiness",
+      "description": "Watch Relia's ending.",
+      "points": 10,
+      "event": "so5_trophy_13",
+      "icon": "star:pink"
+    },
+    {
+      "id": 14,
+      "title": "The Legend Begins",
+      "description": "Start a second playthrough from a clear save.",
+      "points": 5,
+      "event": "so5_trophy_14",
+      "icon": "flag:cyan"
+    },
+    {
+      "id": 15,
+      "title": "Calling Backup",
+      "description": "Activate a Reserve Rush during battle.",
+      "points": 5,
+      "event": "so5_trophy_15",
+      "icon": "bolt:orange"
+    },
+    {
+      "id": 16,
+      "title": "Right Back at You",
+      "description": "Perform a counterattack after guarding a weak attack.",
+      "points": 5,
+      "event": "so5_trophy_16",
+      "icon": "shield:cyan"
+    },
+    {
+      "id": 17,
+      "title": "Live to Fight Again",
+      "description": "Escape from a battle by crossing the blue boundary.",
+      "points": 5,
+      "event": "so5_trophy_17",
+      "icon": "steps:gray"
+    },
+    {
+      "id": 18,
+      "title": "My Reaction When",
+      "description": "Use an emote during a cutscene.",
+      "points": 5,
+      "event": "so5_trophy_18",
+      "icon": "sparkles:gold"
+    },
+    {
+      "id": 19,
+      "title": "Supreme Aspirations",
+      "description": "Reach level 255.",
+      "points": 25,
+      "event": "so5_trophy_19",
+      "icon": "star:gold"
+    },
+    {
+      "id": 20,
+      "title": "Universal Renown",
+      "description": "Beat the game on Universe difficulty.",
+      "points": 25,
+      "event": "so5_trophy_20",
+      "icon": "medal:blue"
+    },
+    {
+      "id": 21,
+      "title": "Survivor of Chaos",
+      "description": "Beat the game on Chaos difficulty.",
+      "points": 50,
+      "event": "so5_trophy_21",
+      "icon": "flame:red"
+    },
+    {
+      "id": 22,
+      "title": "Take It Easy",
+      "description": "Create an item in Welch's lab.",
+      "points": 5,
+      "event": "so5_trophy_22",
+      "icon": "build:green"
+    },
+    {
+      "id": 23,
+      "title": "Heir to the Vineyard Throne",
+      "description": "Unlock all Item Creation recipes in a single playthrough.",
+      "points": 25,
+      "event": "so5_trophy_23",
+      "icon": "book:gold"
+    },
+    {
+      "id": 24,
+      "title": "Extraordinary Apothecary",
+      "description": "Create the most valuable medicinal item through Synthesis.",
+      "points": 5,
+      "event": "so5_trophy_24",
+      "icon": "leaf:green"
+    },
+    {
+      "id": 25,
+      "title": "Culinary Virtuoso",
+      "description": "Create the most valuable food item through Synthesis.",
+      "points": 5,
+      "event": "so5_trophy_25",
+      "icon": "gift:orange"
+    },
+    {
+      "id": 26,
+      "title": "Alchemical Artisan",
+      "description": "Create the most precious metal through Synthesis.",
+      "points": 5,
+      "event": "so5_trophy_26",
+      "icon": "gem:cyan"
+    },
+    {
+      "id": 27,
+      "title": "Nature's Blessing",
+      "description": "Create the most valuable natural item through Synthesis.",
+      "points": 5,
+      "event": "so5_trophy_27",
+      "icon": "leaf:cyan"
+    },
+    {
+      "id": 28,
+      "title": "Seeker of Arcane Lore",
+      "description": "Create the most valuable magical item through Synthesis.",
+      "points": 5,
+      "event": "so5_trophy_28",
+      "icon": "magic:blue"
+    },
+    {
+      "id": 29,
+      "title": "Master Machinist",
+      "description": "Create the most valuable mechanical item through Synthesis.",
+      "points": 5,
+      "event": "so5_trophy_29",
+      "icon": "build:blue"
+    },
+    {
+      "id": 30,
+      "title": "Learning from Mistakes",
+      "description": "Create an item that shouldn't exist through Synthesis.",
+      "points": 10,
+      "event": "so5_trophy_30",
+      "icon": "bomb:red"
+    },
+    {
+      "id": 31,
+      "title": "Full Arsenal",
+      "description": "Learn all battle skills and signeturgy spells for every character in one playthrough.",
+      "points": 5,
+      "event": "so5_trophy_31",
+      "icon": "book:blue"
+    },
+    {
+      "id": 32,
+      "title": "Hail to the Chief",
+      "description": "Unlock 90% of all roles.",
+      "points": 10,
+      "event": "so5_trophy_32",
+      "icon": "award:purple"
+    },
+    {
+      "id": 33,
+      "title": "Valiant Veteran",
+      "description": "Earn half of all Battle Trophies.",
+      "points": 5,
+      "event": "so5_trophy_33",
+      "icon": "trophy:blue"
+    },
+    {
+      "id": 34,
+      "title": "Consummate Combatant",
+      "description": "Earn all Battle Trophies.",
+      "points": 25,
+      "event": "so5_trophy_34",
+      "icon": "trophy:gold"
+    },
+    {
+      "id": 35,
+      "title": "Biology Buff",
+      "description": "Encounter half of all enemies in the Encyclopedia.",
+      "points": 5,
+      "event": "so5_trophy_35",
+      "icon": "target:green"
+    },
+    {
+      "id": 36,
+      "title": "Bestiary Baron",
+      "description": "Encounter every enemy in the Encyclopedia.",
+      "points": 25,
+      "type": "missable",
+      "event": "so5_trophy_36",
+      "icon": "skull:orange"
+    },
+    {
+      "id": 37,
+      "title": "Item Identifier",
+      "description": "Register half of all items in the Encyclopedia.",
+      "points": 5,
+      "event": "so5_trophy_37",
+      "icon": "coins:blue"
+    },
+    {
+      "id": 38,
+      "title": "Compendium Completionist",
+      "description": "Register all items in the Encyclopedia.",
+      "points": 25,
+      "event": "so5_trophy_38",
+      "icon": "gem:gold"
+    },
+    {
+      "id": 39,
+      "title": "Helping Hand",
+      "description": "Complete half of all quests.",
+      "points": 5,
+      "event": "so5_trophy_39",
+      "icon": "flag:green"
+    },
+    {
+      "id": 40,
+      "title": "Quid Pro Quest",
+      "description": "Complete all 122 quests in a single playthrough.",
+      "points": 25,
+      "event": "so5_trophy_40",
+      "icon": "done:gold"
+    }
+  ]
+}

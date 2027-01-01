@@ -28,20 +28,106 @@ using IOPath = System.IO.Path;
 
 static class Program
 {
-    static string Arg(string[] a, string n) { int i = Array.IndexOf(a, n); return i >= 0 && i + 1 < a.Length ? a[i + 1] : null; }
+    const int LeaveAll = 40;
+
+    static string Arg(string[] a, string n)
+    {
+        for (int i = 0; i < a.Length; i++)
+        {
+            if (a[i] == n && i + 1 < a.Length) return a[i + 1];
+            if (a[i].StartsWith(n + "=", StringComparison.Ordinal)) return a[i].Substring(n.Length + 1);
+        }
+        return null;
+    }
+    static bool Flag(string[] a, string n) { return Array.IndexOf(a, n) >= 0; }
+    static void Out(string line) { try { Console.WriteLine(line); Console.Out.Flush(); } catch (IOException) { } }
+    static void Err(string line) { try { Console.Error.WriteLine(line); Console.Error.Flush(); } catch (IOException) { } }
+
+    static int RunPrepare(Paths p, string gameArg)
+    {
+        if (string.IsNullOrWhiteSpace(gameArg)) { Err("wrong-input game Choose your extracted Star Ocean 5 folder (CUSA03219, version 01.00)."); return 1; }
+        try
+        {
+            Out("progress 0.1 Checking game folder...");
+            string dir = File.Exists(gameArg) ? Game.Folder(gameArg) : gameArg;
+            var g = Game.Check(dir);
+            var missing = Converter.Missing(g.Dir);
+            if (missing.Length > 0) throw new UserError("The game folder is incomplete. Missing: " + Converter.Some(missing) + ".");
+            Out("progress 0.4 Converting executable...");
+            var engine = new Engine(p);
+            if (File.Exists(p.Boot)) File.Delete(p.Boot);
+            if (File.Exists(p.Content)) File.Delete(p.Content);
+            engine.Prepare(g);
+            Out("progress 0.9 Saving configuration...");
+            var cfg = new LauncherConfig(p) { GameDir = g.Dir };
+            cfg.Save();
+            Out("progress 1.0 Ready.");
+            return 0;
+        }
+        catch (UserError e)
+        {
+            Out("wrong-input game " + e.Message.Replace('\r', ' ').Replace('\n', ' '));
+            return 1;
+        }
+        catch (Exception e) when (e is UnauthorizedAccessException || e is IOException)
+        {
+            Err(e.Message);
+            return 1;
+        }
+    }
+
+    static int RunPlay(Paths p)
+    {
+        var engine = new Engine(p);
+        if (!engine.Installed) { Err("O motor do jogo não foi encontrado em " + p.Engine + "."); return 21; }
+        var cfg = new LauncherConfig(p);
+        if (string.IsNullOrEmpty(cfg.GameDir) || !engine.Converted)
+        {
+            Err("O jogo ainda não foi preparado. Execute a configuração inicial primeiro.");
+            return 20;
+        }
+        GameInfo g;
+        try { g = Game.Check(cfg.GameDir); }
+        catch (UserError e) { Err(e.Message); return 20; }
+        try
+        {
+            engine.RequireStopped();
+            var saves = new Saves(p);
+            saves.BackupIfChanged();
+            foreach (var b in saves.Backups().Where(x => x.Kind == "Automático").Skip(10)) File.Delete(b.File);
+            using (RecompAchBridge.Start(p.User, engine.Version, g.Serial, p.Root))
+            using (var x = engine.Play(g, false))
+            {
+                x.Wait(-1);
+                int code = x.ExitCode;
+                return code == LeaveAll ? 0 : code;
+            }
+        }
+        catch (Exception e) when (e is UserError || e is UnauthorizedAccessException || e is IOException)
+        {
+            Err(e.Message);
+            return 1;
+        }
+    }
 
     [STAThread]
     static int Main(string[] args)
     {
-        // "--pasta" usa outra pasta do port e "--controle" le os botoes de um arquivo; "--capturas" grava cada tela. Servem para conferir o launcher.
-        var root = Arg(args, "--pasta") ?? AppDomain.CurrentDomain.BaseDirectory;
+        // "--pasta" usa outra pasta de dados (ex.: {data} no RecompLauncher); o motor fica ao lado do executavel.
+        // "--controle" le os botoes de um arquivo; "--capturas" grava cada tela. Servem para conferir o launcher.
+        var install = AppDomain.CurrentDomain.BaseDirectory;
+        var rootArg = Arg(args, "--pasta");
+        var root = rootArg ?? install;
+        var p = new Paths(root, rootArg != null ? install : null);
+        if (Flag(args, "--preparar")) return RunPrepare(p, Arg(args, "--jogo"));
         bool first; using (var one = new Mutex(true, "so5-nativo-" + root.ToLowerInvariant().GetHashCode().ToString("X"), out first))
         {
             if (!first) return 0;
+            if (Flag(args, "--jogar")) return RunPlay(p);
             var app = new Application();
             try
             {
-                var p = new Paths(root); Updater.CleanUp(p);
+                Updater.CleanUp(p);
                 var ui = new Ui(p, Arg(args, "--controle")); var c = Arg(args, "--capturas"); if (c != null) ui.Capture(c);
                 return app.Run(ui.Window);
             }
@@ -304,6 +390,7 @@ class Ui
         game = Game.Check(cfg.GameDir); engine.RequireStopped(); var bt = B("BtJogar");
         if (!test) { await Task.Run(() => saves.BackupIfChanged()); Prune(); }
         int code; Session x = engine.Play(game, test); playing = true; bool full = Window.WindowState == WindowState.Maximized; bt.IsEnabled = false; bt.Content = "Abrindo…"; lastExit = null;
+        var ach = test ? null : RecompAchBridge.Start(p.User, engine.Version, game.Serial, p.Root);
         try
         {
             // O antivirus pode segurar a primeira abertura por alguns segundos: o launcher so sai da frente quando o jogo aparece.
@@ -311,7 +398,7 @@ class Ui
             if (!done) { bt.Content = "Jogando"; Window.WindowState = WindowState.Minimized; await Task.Run(() => x.Wait(-1)); }
             code = x.ExitCode;
         }
-        finally { x.Dispose(); playing = false; if (Window.WindowState == WindowState.Minimized) Window.WindowState = full ? WindowState.Maximized : WindowState.Normal; Window.Activate(); Show(page); Start().Focus(); }
+        finally { if (ach != null) ach.Dispose(); x.Dispose(); playing = false; if (Window.WindowState == WindowState.Minimized) Window.WindowState = full ? WindowState.Maximized : WindowState.Normal; Window.Activate(); Show(page); Start().Focus(); }
         if (code == LeaveAll) { leaving = true; Window.Close(); return; }
         lastExit = code; if (code == 0) return;
         var err = await Task.Run(() => Logs.FindError(Logs.ReadTail(x.Log, 4 << 20)));

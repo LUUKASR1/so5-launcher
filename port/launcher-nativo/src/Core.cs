@@ -72,18 +72,32 @@ namespace So5
         }
     }
 
-    /// Pastas do port nativo. Tudo fica ao lado do launcher (a pasta "nativo").
+    /// Pastas do port nativo. No modo portatil, tudo fica ao lado do launcher;
+    /// com --pasta (ex.: RecompLauncher), dados/saves ficam em Root e o motor em Install.
     public class Paths
     {
         public readonly string Root;
-        public Paths(string root) { Root = Path.GetFullPath(root).TrimEnd('\\'); }
+        public readonly string Install;
+        public Paths(string root, string engineRoot = null)
+        {
+            Root = Path.GetFullPath(root).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+            Install = string.IsNullOrEmpty(engineRoot) ? Root : Path.GetFullPath(engineRoot).TrimEnd(Path.DirectorySeparatorChar, Path.AltDirectorySeparatorChar);
+        }
         string In(params string[] s) { return Path.Combine(new[] { Root }.Concat(s).ToArray()); }
-        public string Engine { get { return In("programa"); } }
+        public string Engine { get { return Path.Combine(Install, "programa"); } }
         public string EngineExe { get { return Path.Combine(Engine, "bb-probe.exe"); } }
         /// Codigo do jogo ja convertido a partir do eboot.bin do dono.
         public string Boot { get { return In("out", "boot-linked.bin"); } }
         public string Content { get { return In("out", "content.bin"); } }
-        public string Translation { get { return In("traducao", "arquivos"); } }
+        public string Translation
+        {
+            get
+            {
+                var data = In("traducao", "arquivos");
+                if (Directory.Exists(data) || string.Equals(Root, Install, StringComparison.OrdinalIgnoreCase)) return data;
+                return Path.Combine(Install, "traducao", "arquivos");
+            }
+        }
         public string User { get { return In("user"); } }
         /// Copia do save usada pelo menu de teste.
         public string TestUser { get { return In("medida", "user"); } }
@@ -841,7 +855,11 @@ namespace So5
         public bool Running()
         {
             foreach (var x in Process.GetProcessesByName("bb-probe"))
-                using (x) try { if (x.MainModule.FileName.StartsWith(p.Root + "\\", StringComparison.OrdinalIgnoreCase)) return true; }
+                using (x) try
+                    {
+                        var f = x.MainModule.FileName;
+                        if (f.StartsWith(p.Engine + "\\", StringComparison.OrdinalIgnoreCase) || f.StartsWith(p.Root + "\\", StringComparison.OrdinalIgnoreCase)) return true;
+                    }
                     catch (Exception e) when (e is System.ComponentModel.Win32Exception || e is InvalidOperationException) { }
             return false;
         }
@@ -886,7 +904,14 @@ namespace So5
         Session Start(string cmd, Dictionary<string, string> options, string log)
         {
             var env = new SortedDictionary<string, string>(StringComparer.OrdinalIgnoreCase);
-            foreach (System.Collections.DictionaryEntry v in Environment.GetEnvironmentVariables()) if (!((string)v.Key).StartsWith("BB_", StringComparison.OrdinalIgnoreCase)) env[(string)v.Key] = (string)v.Value;
+            foreach (System.Collections.DictionaryEntry v in Environment.GetEnvironmentVariables())
+            {
+                var k = (string)v.Key;
+                if (k.StartsWith("BB_", StringComparison.OrdinalIgnoreCase)) continue;
+                // A ponte RL_SESSION / RL_ACH_TEST fica no processo do launcher.
+                if (string.Equals(k, "RL_SESSION", StringComparison.OrdinalIgnoreCase) || string.Equals(k, "RL_ACH_TEST", StringComparison.OrdinalIgnoreCase)) continue;
+                env[k] = (string)v.Value;
+            }
             foreach (var o in options) env[o.Key] = o.Value;
             var block = string.Concat(env.Select(v => v.Key + "=" + v.Value + "\0")) + "\0";
             using (var o = new FileStream(log, FileMode.CreateNew, FileAccess.Write, FileShare.ReadWrite | FileShare.Delete | FileShare.Inheritable))

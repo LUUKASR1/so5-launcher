@@ -6,7 +6,7 @@ set -e; A="$(cd "$(dirname "$0")" && pwd)"; N="$(cd "$A/../../nativo" && pwd)"; 
 if [ "$1" = zip ]; then
   Z="$N/pacote"; rm -rf "$Z/monta"; mkdir -p "$Z/monta"; cp -r "$N/programa" "$Z/monta/"; cp "$N/Star Ocean 5.exe" "$Z/monta/"
   # Sem os dados de depuracao: 23 MB em vez de 232. Os enderecos de uma queda continuam valendo para o motor completo.
-  "$B/llvm-strip.exe" "$Z/monta/programa/bb-probe.exe"; sed 's/\r*$/\r/' "$A/LEIA-ME.txt" > "$Z/monta/LEIA-ME.txt"
+  "$B/llvm-strip.exe" "$Z/monta/programa/bb-probe.exe"; sed 's/\r*$/\r/' "$A/LEIA-ME.txt" > "$Z/monta/LEIA-ME.txt"; cp "$A/../../recomplauncher.json" "$Z/monta/recomplauncher.json"
   python - "$(cygpath -w "$Z/monta")" "$(cygpath -w "$Z/so5-nativo-win64.zip")" <<'PY'
 import os,sys,zipfile,hashlib
 d,z=sys.argv[1:]; n=0
