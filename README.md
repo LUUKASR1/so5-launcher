@@ -54,6 +54,7 @@ This replaces the older shadPS4-based launcher, which stays available as [0.22.5
 | AMD, Intel and weaker NVIDIA cards | ⚪ Untested, reports welcome |
 | Mouse and keyboard | ⛔ Not yet, a controller is needed |
 | Finished from start to end credits | ⚪ Not confirmed yet |
+| [PT-BR fan translation v1.9.4](https://github.com/dhverso/star-ocean-5-ps4-ptbr/releases/tag/v1.9.4) by [DHverso](https://github.com/dhverso) | ✅ Compatible (separate download, not included) |
 
 Everything was tested on **one computer** (Ryzen 7 5700X3D, RTX 5070, 32 GB). On yours it may behave differently.
 
@@ -66,7 +67,7 @@ Everything was tested on **one computer** (Ryzen 7 5700X3D, RTX 5070, 32 GB). On
 You need 64-bit Windows 10 or 11, a processor with AVX2, a Vulkan graphics card with an up-to-date driver, about 30 GB for the game, and a controller. We suggest 16 GB of memory or more.
 
 **Good to know**
-- The launcher and the options menu are in Portuguese. The game itself opens in English.
+- The launcher and the options menu are in Portuguese. The game itself opens in English, and is compatible with the separate [PT-BR fan translation v1.9.4](https://github.com/dhverso/star-ocean-5-ps4-ptbr/releases/tag/v1.9.4) by [DHverso](https://github.com/dhverso) (not included).
 - In the first hours there may be short hitches while graphics effects are prepared. They are saved for the next time.
 - Nothing is written to the game folder. Keep it in place: the game reads its files from there.
 
@@ -103,7 +104,7 @@ You need 64-bit Windows 10 or 11, a processor with AVX2, a Vulkan graphics card 
 </tr>
 </table>
 
-<sub>Some pictures show the game in Brazilian Portuguese. That is a separate fan translation, made by other people, and it is not included.</sub>
+<sub>Some pictures show the game in Brazilian Portuguese, using the separate fan translation [v1.9.4](https://github.com/dhverso/star-ocean-5-ps4-ptbr/releases/tag/v1.9.4) by [DHverso](https://github.com/dhverso) (not included).</sub>
 
 ### ❓ Questions
 
@@ -116,6 +117,7 @@ You need 64-bit Windows 10 or 11, a processor with AVX2, a Vulkan graphics card 
 
 - This page has the launcher and the scripts. The complete source of the engine, with every dependency it compiles, is in `so5-nativo-fonte.zip`, on the release page. See [COMPILAR.md](COMPILAR.md).
 - The engine is a modified version of [bbport](https://github.com/deadinside28/bloodborne_pc), the native port of Bloodborne, whose graphics layer started from [shadPS4](https://github.com/shadps4-emu/shadPS4). Without them this port would not exist.
+- **PT-BR fan translation:** compatible with [star-ocean-5-ps4-ptbr v1.9.4](https://github.com/dhverso/star-ocean-5-ps4-ptbr/releases/tag/v1.9.4), created by [DHverso](https://github.com/dhverso) (also on [dhverso.com.br](https://dhverso.com.br)). It is not included or distributed in this repository.
 - License: [GPL-2.0-or-later](LICENSE). Libraries and their licenses are in `programa\licencas`, inside the package.
 
 ---
@@ -149,6 +151,7 @@ Esta versão substitui o launcher antigo, feito sobre o shadPS4, que continua di
 | AMD, Intel e placas NVIDIA mais fracas | ⚪ Sem teste, relatos são bem-vindos |
 | Mouse e teclado | ⛔ Ainda não, é preciso um controle |
 | Jogo do começo aos créditos finais | ⚪ Ainda não confirmado |
+| [Tradução PT-BR v1.9.4](https://github.com/dhverso/star-ocean-5-ps4-ptbr/releases/tag/v1.9.4) por [DHverso](https://github.com/dhverso) | ✅ Compatível (download separado, não incluída) |
 
 Tudo foi testado em **um único computador** (Ryzen 7 5700X3D, RTX 5070, 32 GB). No seu pode ser diferente.
 
@@ -161,11 +164,11 @@ Tudo foi testado em **um único computador** (Ryzen 7 5700X3D, RTX 5070, 32 GB).
 Você precisa de Windows 10 ou 11 de 64 bits, processador com AVX2, placa de vídeo com Vulkan e driver atualizado, cerca de 30 GB para o jogo e um controle. Sugerimos 16 GB de memória ou mais.
 
 **Bom saber**
-- O jogo abre em inglês. O launcher e o menu de opções são em português.
+- O jogo abre em inglês, e é compatível com a [tradução PT-BR v1.9.4](https://github.com/dhverso/star-ocean-5-ps4-ptbr/releases/tag/v1.9.4) feita por [DHverso](https://github.com/dhverso) (não incluída). O launcher e o menu de opções são em português.
 - Nas primeiras horas pode haver engasgos curtos, enquanto os efeitos gráficos são preparados. Eles ficam guardados para a próxima vez.
 - Nada é escrito na pasta do jogo. Ela precisa continuar no lugar, porque o jogo lê os arquivos de lá.
 
-As [comparações](#before--after) e a [galeria](#gallery) estão na parte em inglês. Algumas fotos mostram o jogo em português do Brasil: é uma tradução de fãs separada, feita por outras pessoas, e não vem incluída.
+As [comparações](#before--after) e a [galeria](#gallery) estão na parte em inglês. Algumas fotos mostram o jogo em português do Brasil, usando a [tradução de fãs v1.9.4](https://github.com/dhverso/star-ocean-5-ps4-ptbr/releases/tag/v1.9.4) feita por [DHverso](https://github.com/dhverso), que não vem incluída.
 
 ### ❓ Perguntas
 
@@ -178,4 +181,5 @@ As [comparações](#before--after) e a [galeria](#gallery) estão na parte em in
 
 - Esta página tem o launcher e os scripts. O código completo do motor, com tudo o que ele compila junto, está em `so5-nativo-fonte.zip`, na página da versão. Veja [COMPILAR.md](COMPILAR.md).
 - O motor é uma versão modificada do [bbport](https://github.com/deadinside28/bloodborne_pc), o port nativo de Bloodborne, cuja parte gráfica começou do [shadPS4](https://github.com/shadps4-emu/shadPS4). Sem eles este port não existiria.
+- **Tradução PT-BR:** compatível com a [star-ocean-5-ps4-ptbr v1.9.4](https://github.com/dhverso/star-ocean-5-ps4-ptbr/releases/tag/v1.9.4), criada por [DHverso](https://github.com/dhverso) (também em [dhverso.com.br](https://dhverso.com.br)). Ela não é incluída nem distribuída neste repositório.
 - Licença: [GPL-2.0-or-later](LICENSE). As bibliotecas e suas licenças estão em `programa\licencas`, dentro do pacote.
