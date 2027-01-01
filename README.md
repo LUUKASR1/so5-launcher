@@ -1,11 +1,11 @@
 <p align="center"><img alt="Star Ocean 5, native PC port" src="docs/images/0.9.0/banner.png" width="820"></p>
 
 <h1 align="center">Star Ocean 5: Integrity and Faithlessness — Native PC Port</h1>
-<p align="center"><b>Windows x64 · Vulkan · v0.9.0</b> · play your own PS4 copy, without an emulator.<br>
+<p align="center"><b>Windows x64 · Vulkan · v0.9.1</b> · play your own PS4 copy, without an emulator.<br>
 <a href="#-english">English</a> · <a href="#-português">Português</a></p>
 
 <p align="center">
-<a href="https://github.com/LUUKASR1/so5-launcher/releases/latest"><img alt="Release 0.9.0" src="docs/badges/release.svg"></a>
+<a href="https://github.com/LUUKASR1/so5-launcher/releases/latest"><img alt="Release 0.9.1" src="docs/badges/release.svg"></a>
 <img alt="Windows x64, Vulkan" src="docs/badges/windows.svg">
 <img alt="Up to 4K, 60 FPS" src="docs/badges/video.svg">
 <br>
@@ -16,7 +16,7 @@
 </p>
 
 <p align="center">
-<a href="https://github.com/LUUKASR1/so5-launcher/releases/latest"><b>⬇️ Download v0.9.0</b></a> ·
+<a href="https://github.com/LUUKASR1/so5-launcher/releases/latest"><b>⬇️ Download v0.9.1</b></a> ·
 <a href="#before--after">Before / After</a> ·
 <a href="#gallery">Gallery</a> ·
 <a href="#-compatibility">🎮 Compatibility</a> ·
