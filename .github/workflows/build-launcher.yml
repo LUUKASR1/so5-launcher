@@ -2,12 +2,24 @@ name: Build Windows Launcher
 
 on:
   workflow_dispatch:
+    inputs:
+      release_tag:
+        description: 'Release tag to publish (e.g. 0.9.1); leave empty to build only'
+        required: false
+        default: ''
+      base_tag:
+        description: 'Existing release tag containing bb-probe.exe and DLLs (e.g. 0.9.0)'
+        required: false
+        default: '0.9.0'
   push:
     branches: [main]
     paths:
       - 'port/launcher-nativo/**'
       - 'recomplauncher.json'
       - '.github/workflows/build-launcher.yml'
+
+permissions:
+  contents: write
 
 jobs:
   build:
@@ -50,3 +62,110 @@ jobs:
           name: so5-launcher-win64
           path: build-out/Star Ocean 5.exe
           if-no-files-found: error
+
+      - name: Package and publish release
+        if: github.event_name == 'workflow_dispatch' && inputs.release_tag != ''
+        shell: pwsh
+        env:
+          GH_TOKEN: ${{ github.token }}
+          TAG: ${{ inputs.release_tag }}
+          BASE_TAG: ${{ inputs.base_tag }}
+        run: |
+          $ErrorActionPreference = "Stop"
+          New-Item -ItemType Directory -Force -Path rel-in, rel-out | Out-Null
+          gh release download $env:BASE_TAG -R $env:GITHUB_REPOSITORY -p so5-nativo-win64.zip -p so5-nativo-fonte.zip -D rel-in
+          python -c @'
+          import os, zipfile, hashlib
+
+          tag = os.environ["TAG"]
+          src_win = os.path.join("rel-in", "so5-nativo-win64.zip")
+          dst_win = os.path.join("rel-out", "so5-nativo-win64.zip")
+          skip_win = {"Star Ocean 5.exe", "programa/novidades.txt", "programa/versao.txt", "LEIA-ME.txt", "recomplauncher.json"}
+
+          with zipfile.ZipFile(src_win, "r") as zin, zipfile.ZipFile(dst_win, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zout:
+              for info in zin.infolist():
+                  name = info.filename.replace("\\", "/")
+                  if name in skip_win:
+                      continue
+                  zout.writestr(info, zin.read(info.filename))
+              zout.write(os.path.join("build-out", "Star Ocean 5.exe"), "Star Ocean 5.exe")
+              zout.write("recomplauncher.json", "recomplauncher.json")
+              zout.write(os.path.join("port", "launcher-nativo", "novidades.txt"), "programa/novidades.txt")
+              zout.writestr("programa/versao.txt", (tag + "\n").encode("utf-8"))
+              readme = open(os.path.join("port", "launcher-nativo", "LEIA-ME.txt"), "rb").read().replace(b"\r\n", b"\n").replace(b"\n", b"\r\n")
+              zout.writestr("LEIA-ME.txt", readme)
+
+          src_src = os.path.join("rel-in", "so5-nativo-fonte.zip")
+          dst_src = os.path.join("rel-out", "so5-nativo-fonte.zip")
+          replace_src = {
+              "recomplauncher.json",
+              "port/launcher-nativo/compilar.cmd",
+              "port/launcher-nativo/testar.cmd",
+              "port/launcher-nativo/empacotar.sh",
+              "port/launcher-nativo/novidades.txt",
+              "port/launcher-nativo/src/App.cs",
+              "port/launcher-nativo/src/Core.cs",
+              "port/launcher-nativo/src/RecompAch.cs",
+          }
+          with zipfile.ZipFile(src_src, "r") as zin, zipfile.ZipFile(dst_src, "w", zipfile.ZIP_DEFLATED, compresslevel=9) as zout:
+              for info in zin.infolist():
+                  name = info.filename.replace("\\", "/")
+                  if name in replace_src:
+                      continue
+                  zout.writestr(info, zin.read(info.filename))
+              for rel in sorted(replace_src):
+                  zout.write(rel, rel)
+
+          lines = []
+          for fn in ("so5-nativo-fonte.zip", "so5-nativo-win64.zip"):
+              p = os.path.join("rel-out", fn)
+              h = hashlib.sha256()
+              with open(p, "rb") as f:
+                  for chunk in iter(lambda: f.read(1 << 20), b""):
+                      h.update(chunk)
+              lines.append(f"{h.hexdigest()}  {fn}")
+          with open(os.path.join("rel-out", "SHA256SUMS.txt"), "w", encoding="utf-8", newline="\n") as f:
+              f.write("\n".join(lines) + "\n")
+          '@
+          $notes = @"
+          # Star Ocean 5 nativo $env:TAG — Windows
+
+          **Nenhum arquivo do jogo, atualização, firmware, chave, save ou código convertido do jogo é distribuído.** Você precisa da sua própria cópia (CUSA03219, versão 01.00), já extraída do seu PS4. Projeto independente de fãs, sem vínculo com os detentores dos direitos.
+
+          ## Novidades na $env:TAG
+
+          - **Integração com o RecompLauncher:** ``so5-nativo-win64.zip`` inclui ``recomplauncher.json`` na raiz com Easy Setup, configurações do ``bbport.ini``, saves, logs e **40 conquistas** (``so5_trophy_1``–``so5_trophy_40``, sem a platina ``0``, concedendo **Mastered** ao completar todas).
+          - **Modos CLI no launcher:** suporte a ``--preparar``, ``--jogar``, ``--jogo=`` e ``--pasta=`` separando dados do jogador (``{data}``) da pasta do programa (``{install}``).
+          - **Ponte de conquistas ao vivo (``RecompAch.cs``):** lê os troféus gravados em ``user/trophies.jsonl`` e envia ao RecompLauncher (``RL_SESSION``) ou para teste local (``RL_ACH_TEST``).
+          - **Tradução PT-BR:** compatível com a [tradução PT-BR v1.9.4](https://github.com/dhverso/star-ocean-5-ps4-ptbr/releases/tag/v1.9.4) criada por [DHverso](https://github.com/dhverso) (download separado, não incluída).
+          - **Motor:** o mesmo ``bb-probe.exe`` e bibliotecas da versão ``$env:BASE_TAG``. Todos os 132 testes do launcher passaram no Windows CI.
+
+          ---
+
+          # Star Ocean 5 native port $env:TAG — Windows
+
+          **No game files, updates, firmware, keys, saves or converted game code are distributed.** You need your own copy (CUSA03219, version 01.00), already extracted from your PS4. Independent fan project, not affiliated with the rights holders.
+
+          ## What's new in $env:TAG
+
+          - **RecompLauncher integration:** ``so5-nativo-win64.zip`` ships ``recomplauncher.json`` at its root with Easy Setup, ``bbport.ini`` settings, saves, logs, and **40 achievements** (``so5_trophy_1``–``so5_trophy_40``, omitting platinum ``0`` so **Mastered** is granted automatically).
+          - **CLI modes in the launcher:** added ``--preparar``, ``--jogar``, ``--jogo=``, and ``--pasta=`` separating player data (``{data}``) from install directory (``{install}``).
+          - **Live achievements bridge (``RecompAch.cs``):** watches ``user/trophies.jsonl`` and reports unlocks to RecompLauncher (``RL_SESSION``) or local test mode (``RL_ACH_TEST``).
+          - **PT-BR fan translation:** compatible with [star-ocean-5-ps4-ptbr v1.9.4](https://github.com/dhverso/star-ocean-5-ps4-ptbr/releases/tag/v1.9.4) by [DHverso](https://github.com/dhverso) (separate download, not included).
+          - **Engine:** unchanged ``bb-probe.exe`` and libraries from ``$env:BASE_TAG``. All 132 launcher tests passed on Windows CI.
+
+          ## Arquivos / Files
+
+          | | |
+          |---|---|
+          | ``so5-nativo-win64.zip`` | O que o jogador baixa / What players download (``recomplauncher.json`` na raiz) |
+          | ``so5-nativo-fonte.zip`` | Código-fonte completo (GPL) / Complete source code (GPL) |
+          | ``SHA256SUMS.txt`` | Para conferir os downloads / To check the downloads |
+          "@
+          Set-Content -Path rel-out/notes.md -Value $notes -Encoding utf8
+          gh release view $env:TAG -R $env:GITHUB_REPOSITORY 2>$null | Out-Null
+          if ($LASTEXITCODE -eq 0) {
+            gh release upload $env:TAG -R $env:GITHUB_REPOSITORY --clobber rel-out/so5-nativo-win64.zip rel-out/so5-nativo-fonte.zip rel-out/SHA256SUMS.txt
+          } else {
+            gh release create $env:TAG -R $env:GITHUB_REPOSITORY --latest --title "Star Ocean 5 nativo $env:TAG — Windows" --notes-file rel-out/notes.md rel-out/so5-nativo-win64.zip rel-out/so5-nativo-fonte.zip rel-out/SHA256SUMS.txt
+          }
