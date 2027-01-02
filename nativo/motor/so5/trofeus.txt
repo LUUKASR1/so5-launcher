@@ -1,0 +1,42 @@
+# id|grau (P, O, R, B)|e: escondido até ganhar, p: dá para perder na partida|nome|o que pede|dica
+0|P||Guardião das Estrelas|Obtenha todos os troféus.|Aparece sozinho quando os outros 40 estiverem completos. Você vai precisar de mais de uma partida, por causa das dificuldades Universo e Caos.
+1|B|e|O Herói que Sthal Merece|Erradique os Eitalon.|Faz parte da história: não tem como perder.
+2|B|e|Pulverizador de Pavine|Derrote Pavine nos Montes Eihied.|Faz parte da história: não tem como perder.
+3|B|e|Destronador de Der-Suul|Derrote Der-Suul no Matadouro de Trei'kur.|Faz parte da história: não tem como perder.
+4|B|e|Trucidador de Thoras|Derrote Thoras na dimensão paralela.|Faz parte da história: não tem como perder.
+5|B|e|Aniquilador de Alma|Derrote o General Alma na sala do trono.|Faz parte da história: não tem como perder.
+6|R|e|Arqui-Inimigo dos Céus|Derrote Gabriel Celeste.|Opcional, depois de terminar a história: fica no Labirinto das Provas. Chegue pelo Transportador do Convés 2 da nave Charles D. Goale.
+7|O|e|Algoz de Seres Divinos|Derrote a Rainha Etérea.|Opcional, depois de terminar a história: fica no Labirinto das Provas. Chegue pelo Transportador do Convés 2 da nave Charles D. Goale. É mais forte que Gabriel Celeste: deixe por último.
+8|R|e|Juntos para Sempre|Veja o final de Miki.|Depende da amizade com Fidel: veja as ações privadas de Miki e escolha as respostas que agradam. Salve antes do chefe final; recarregando, dá para tentar outro final na mesma partida.
+9|R|e|Sua Vontade Perdura|Veja o final de Victor.|Depende da amizade com Fidel: veja as ações privadas de Victor e escolha as respostas que agradam. Salve antes do chefe final; recarregando, dá para tentar outro final na mesma partida.
+10|R|e|Prioridades em Ordem|Veja o final de Fiore.|Depende da amizade com Fidel: veja as ações privadas de Fiore e escolha as respostas que agradam. Salve antes do chefe final; recarregando, dá para tentar outro final na mesma partida.
+11|R|e|Cruzando as Estrelas|Veja o final de Emmerson.|Depende da amizade com Fidel: veja as ações privadas de Emmerson e escolha as respostas que agradam. Salve antes do chefe final; recarregando, dá para tentar outro final na mesma partida.
+12|R|e|A Sós com Anne|Veja o final de Anne.|Depende da amizade com Fidel: veja as ações privadas de Anne e escolha as respostas que agradam. Salve antes do chefe final; recarregando, dá para tentar outro final na mesma partida.
+13|R|e|Relia Encontra a Felicidade|Veja o final de Relia.|Depende da amizade com Fidel: veja as ações privadas de Relia e escolha as respostas que agradam. Salve antes do chefe final; recarregando, dá para tentar outro final na mesma partida.
+14|B||A Lenda Começa|Inicie uma segunda partida.|Termine a história, salve e comece outra partida com esse save.
+15|B||Chamando Reforços|Ative uma Investida de Reserva.|Em batalha, com pelo menos um medidor de Reserva cheio, aperte R2 + bola (RT + B no controle de Xbox).
+16|B||Toma Essa de Volta|Faça um contra-ataque.|Defenda um ataque fraco e, logo depois, aperte quadrado (X no controle de Xbox).
+17|B||Quem Foge Vive para Lutar Outro Dia|Fuja de uma batalha.|Em batalha, saia da linha azul que marca a área e fique fora até o medidor de fuga encher. Com a linha vermelha, não dá para fugir.
+18|B||Minha Reação Quando|Use um gesto durante uma cena.|Aprenda a especialidade Emotividade com a missão "Por um Triz e um Dente Postiço", em Resulia Central. Depois, segure R2 (RT) durante uma conversa, escolha o gesto no direcional e aperte bola (B).
+19|R||Aspirações Supremas|Alcance o nível 255.|Acima do nível 99 só depois de terminar a história. Os inimigos "Canalha", no Labirinto das Provas, dão muita experiência; o papel Instrutor aumenta o que você ganha.
+20|R||Renome Universal|Zere o jogo na dificuldade Universo.|Universo abre depois de terminar a história uma vez. Comece e termine uma partida nessa dificuldade. Terminar no Caos não vale para este.
+21|O||Sobrevivente do Caos|Zere o jogo na dificuldade Caos.|Caos abre depois de terminar a história uma vez. Comece e termine uma partida nessa dificuldade. Não dá o troféu do Universo junto: são duas partidas.
+22|B||Pegue Leve|Crie um item.|Faça a missão da Welch em Myiddok para abrir a Criação de itens. Depois, crie qualquer coisa no laboratório dela.
+23|R||Sucessor ao Trono dos Vineyard|Libere todas as receitas de Criação de itens.|Compre, ache e ganhe livros de receita em missões, e aprenda as especialidades de criação. Tudo precisa estar na mesma partida.
+24|B||Boticário Extraordinário|Crie o item medicinal mais valioso.|Em Síntese, junte 1 Wondrous Tincture e 4 Poison Hemlock (ou Alchemist's Water). Sai em 30% das tentativas: salve antes e recarregue se vier outro item.
+25|B||Virtuose da Culinária|Crie o item comestível mais valioso.|Em Síntese, junte 4 Pasta Bolognese (ou 4 Marbled Meat), sem mais nada. Sai em 30% das tentativas: salve antes e recarregue se vier outro item.
+26|B||Artesão Alquímico|Crie o metal mais precioso.|Em Síntese, junte 1 Moonstone e 4 Gold. Sai em 30% das tentativas: salve antes e recarregue se vier outro item.
+27|B||Bênção da Natureza|Crie o item natural mais valioso.|Em Síntese, junte 1 Moonstone, 4 Fermentation Pot e 1 Empty Bottle. Sai em 30% das tentativas: salve antes e recarregue se vier outro item.
+28|B||Sedento de Saber Sobrenatural|Crie o item mágico mais valioso.|Em Síntese, junte 1 Moonstone e 5 Ruby. Sai em 30% das tentativas: salve antes e recarregue se vier outro item.
+29|B||Mestre Mecânico|Crie o item mecânico mais valioso.|Em Síntese, junte 1 Moonstone e 2 Blank Disk (ou 4 Quantum Processor). Sai em 30% das tentativas: salve antes e recarregue se vier outro item.
+30|R||Aprender com os Erros|Crie um item que não deveria ser criado.|Em Síntese, misture materiais que não combinam, como 6 Gelatinous Slime. É por sorteio: salve antes e recarregue se vier outro item.
+31|B||Arsenal Completo|Obtenha todas as habilidades de batalha e magias sinetúrgicas.|Cada uma é aprendida lendo um livro de habilidade, e subir de nível não ensina nenhuma. Procure em baús, lojas e missões, para todos os personagens, na mesma partida.
+32|R||Salve, Chefe!|Obtenha quase todos os papéis.|São 90% dos papéis. Muitos abrem ao subir o nível de outros papéis; alguns vêm dos troféus de batalha.
+33|B||Veterano Valente|Obtenha metade dos troféus de batalha.|Veja a lista em Troféus de Batalha, no menu principal. Ela continua de uma partida para a outra.
+34|R||Combatente Consumado|Obtenha todos os troféus de batalha.|Veja a lista em Troféus de Batalha, no menu principal. Ela continua de uma partida para a outra, então dá para completar aos poucos.
+35|B||Bom de Biologia|Encontre metade de todos os inimigos.|Basta encontrar o inimigo em batalha. A lista fica em Enciclopédia: inimigos e continua de uma partida para a outra.
+36|R|p|Barão do Bestiário|Encontre todos os inimigos.|Alguns inimigos só aparecem em um trecho da história, como na Catedral do Esquecimento. Se perder um, ele pode ser achado em outra partida: a Enciclopédia continua.
+37|B||Identificador de Itens|Cadastre metade de todos os itens.|Conta tudo que já passou pelas suas mãos. A lista fica em Enciclopédia: itens e continua de uma partida para a outra.
+38|R||Completista do Compêndio|Cadastre todos os itens.|Inclui itens que só a Criação de itens faz e os de inimigos raros. A Enciclopédia continua de uma partida para a outra.
+39|B||Mão Amiga|Complete metade de todas as missões.|Pegue missões no quadro de avisos de cada cidade e com os moradores. Nenhuma tem prazo. Depois, volte a quem pediu para receber.
+40|R||Quid Pro Missão|Complete todas as missões.|São 122 missões, todas na mesma partida. Algumas só abrem depois de outras ou depois de terminar a história: volte às cidades sempre que a história avançar.

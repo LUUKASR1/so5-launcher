@@ -1,7 +1,7 @@
 # Compilar / Building
 
-Baixe `so5-nativo-fonte.zip` na página da versão: ele tem o motor (com as dependências e as mudanças já aplicadas), o launcher e os scripts, nas pastas certas.
-*Get `so5-nativo-fonte.zip` from the release page: it has the engine (dependencies and changes already applied), the launcher and the scripts, in the right folders.*
+O código-fonte completo do motor está neste repositório, em `nativo/motor/` (e também em `so5-nativo-fonte.zip`, na página da versão), junto com o launcher e os scripts.
+*The complete source code of the engine is in this repository under `nativo/motor/` (and also in `so5-nativo-fonte.zip` on the release page), together with the launcher and scripts.*
 
 Extraia numa pasta de nome curto, como `C:\so5`: alguns arquivos têm nomes longos, e o Windows recusa caminhos acima de 260 letras.
 *Extract to a short folder, such as `C:\so5`: some file names are long, and Windows refuses paths over 260 characters.*

@@ -115,10 +115,10 @@ You need 64-bit Windows 10 or 11, a processor with AVX2, a Vulkan graphics card 
 
 ### 🔧 Source code and credits
 
-- This page has the launcher and the scripts. The complete source of the engine, with every dependency it compiles, is in `so5-nativo-fonte.zip`, on the release page. See [COMPILAR.md](COMPILAR.md).
+- This repository includes the launcher, the scripts, and the complete source code of the engine under [`nativo/motor/`](nativo/motor/) (also bundled as `so5-nativo-fonte.zip` on the release page). See [COMPILAR.md](COMPILAR.md).
 - The engine is a modified version of [bbport](https://github.com/deadinside28/bloodborne_pc), the native port of Bloodborne, whose graphics layer started from [shadPS4](https://github.com/shadps4-emu/shadPS4). Without them this port would not exist.
 - **PT-BR fan translation:** compatible with [star-ocean-5-ps4-ptbr v1.9.4](https://github.com/dhverso/star-ocean-5-ps4-ptbr/releases/tag/v1.9.4), created by [DHverso](https://github.com/dhverso) (also on [dhverso.com.br](https://dhverso.com.br)). It is not included or distributed in this repository.
-- **RecompLauncher:** includes [`recomplauncher.json`](recomplauncher.json) with Easy Setup, `bbport.ini` settings, saves, and all 40 achievements (`so5_trophy_1`–`so5_trophy_40`, omitting platinum `0` so **Mastered** is granted automatically). The launcher binary reads unlocks live via [`RecompAch.cs`](port/launcher-nativo/src/RecompAch.cs) (`RL_SESSION` / `RL_ACH_TEST`). To publish it on RecompLauncher, rebuild `Star Ocean 5.exe` on Windows, ship a release zip with `recomplauncher.json` at its root, and submit at [recomplauncher.com/submit](https://recomplauncher.com/submit?platform=pc).
+- **RecompLauncher:** release `0.9.1` ships [`recomplauncher.json`](recomplauncher.json) at the root of `so5-nativo-win64.zip` with Easy Setup, `bbport.ini` settings, saves, and all 40 achievements (`so5_trophy_1`–`so5_trophy_40`, omitting platinum `0` so **Mastered** is granted automatically). The launcher reads unlocks live via [`RecompAch.cs`](port/launcher-nativo/src/RecompAch.cs) (`RL_SESSION` / `RL_ACH_TEST`).
 - License: [GPL-2.0-or-later](LICENSE). Libraries and their licenses are in `programa\licencas`, inside the package.
 
 ---
@@ -180,8 +180,8 @@ As [comparações](#before--after) e a [galeria](#gallery) estão na parte em in
 
 ### 🔧 Código-fonte e créditos
 
-- Esta página tem o launcher e os scripts. O código completo do motor, com tudo o que ele compila junto, está em `so5-nativo-fonte.zip`, na página da versão. Veja [COMPILAR.md](COMPILAR.md).
+- Este repositório contém o launcher, os scripts e o código-fonte completo do motor em [`nativo/motor/`](nativo/motor/) (também em `so5-nativo-fonte.zip`, na página da versão). Veja [COMPILAR.md](COMPILAR.md).
 - O motor é uma versão modificada do [bbport](https://github.com/deadinside28/bloodborne_pc), o port nativo de Bloodborne, cuja parte gráfica começou do [shadPS4](https://github.com/shadps4-emu/shadPS4). Sem eles este port não existiria.
 - **Tradução PT-BR:** compatível com a [star-ocean-5-ps4-ptbr v1.9.4](https://github.com/dhverso/star-ocean-5-ps4-ptbr/releases/tag/v1.9.4), criada por [DHverso](https://github.com/dhverso) (também em [dhverso.com.br](https://dhverso.com.br)). Ela não é incluída nem distribuída neste repositório.
-- **RecompLauncher:** inclui [`recomplauncher.json`](recomplauncher.json) com Easy Setup, configurações do `bbport.ini`, saves e todas as 40 conquistas (`so5_trophy_1`–`so5_trophy_40`, sem a platina `0`, já que o **Mastered** é concedido automaticamente). O launcher envia os desbloqueios ao vivo via [`RecompAch.cs`](port/launcher-nativo/src/RecompAch.cs) (`RL_SESSION` / `RL_ACH_TEST`). Para publicar no RecompLauncher, recompile o `Star Ocean 5.exe` no Windows, publique um ZIP de release com `recomplauncher.json` na raiz e envie em [recomplauncher.com/submit](https://recomplauncher.com/submit?platform=pc).
+- **RecompLauncher:** a release `0.9.1` já inclui [`recomplauncher.json`](recomplauncher.json) na raiz de `so5-nativo-win64.zip`, com Easy Setup, configurações do `bbport.ini`, saves e todas as 40 conquistas (`so5_trophy_1`–`so5_trophy_40`, sem a platina `0`, já que o **Mastered** é concedido automaticamente). O launcher envia os desbloqueios ao vivo via [`RecompAch.cs`](port/launcher-nativo/src/RecompAch.cs) (`RL_SESSION` / `RL_ACH_TEST`).
 - Licença: [GPL-2.0-or-later](LICENSE). As bibliotecas e suas licenças estão em `programa\licencas`, dentro do pacote.
